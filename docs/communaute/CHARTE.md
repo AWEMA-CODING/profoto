@@ -57,7 +57,7 @@ Les montants versés et la règle de répartition sont publiés à chaque fin de
 
 ## 5 bis. Calcul du bénéfice partagé
 
-**Bénéfice de la saison = revenus Profoto Pro encaissés pendant la saison − charges déduites (liste ci-dessous).** Les contributeurs reçoivent 30 % de ce bénéfice. S'il est nul ou négatif, la cagnotte de la saison est vide : la perte n'est pas reportée sur les saisons suivantes **[À CONFIRMER]**.
+**Bénéfice de la saison = revenus Profoto Pro encaissés pendant la saison − charges déduites (liste ci-dessous).** Les contributeurs reçoivent 30 % de ce bénéfice. S'il est nul ou négatif, la cagnotte de la saison est vide : la perte n'est pas reportée sur les saisons suivantes.
 
 Seules les charges **liées à Profoto Pro** sont déduites. Quand une dépense sert aussi à d'autres projets d'AWEMA (le serveur, par exemple), seule la part de Profoto est comptée, selon son usage réel (espace disque, puissance de calcul) ou, à défaut, une part fixe publiée à l'avance.
 
@@ -79,24 +79,26 @@ Seules les charges **liées à Profoto Pro** sont déduites. Quand une dépense 
 |---|---|---|
 | Stockage et trafic des galeries | Quand les galeries en ligne grossissent | Au réel sur facture |
 | Calcul de la retouche intelligente | Si une partie du calcul passe sur un serveur ou un service payant (carte graphique, API) | Au réel sur facture |
-| Support aux clients Pro | Quand une ou plusieurs personnes sont payées pour répondre aux photographes | Au réel, avec un plafond en % des revenus **[À CONFIRMER]** |
+| Support aux clients Pro | Quand une ou plusieurs personnes sont payées pour répondre aux photographes | Au réel, plafonné à **10 % des revenus Pro** de la saison |
 | Missions payées sur Profoto Pro | Travaux confiés sous contrat de prestation (voir § 5) | Au réel sur facture, budget annoncé avant la mission |
-| Marketing et acquisition | Publicité, salons, démonstrations | Sur budget annoncé avant la saison, avec un plafond en % des revenus **[À CONFIRMER]** |
+| Marketing et acquisition | Publicité, salons, démonstrations | Sur budget annoncé avant la saison, plafonné à **15 % des revenus Pro** de la saison |
 | Nouveaux pays | Moyens de paiement locaux, adaptation aux règles du pays, traduction professionnelle | Au réel, sur budget annoncé avant la dépense |
 | Comptabilité et juridique | Expert-comptable, juriste, création et tenue de la société | Au réel sur facture ; part de Profoto si la dépense couvre plusieurs projets |
 
-### Ce qui n'est pas déduit (proposition)
+### Ce qui n'est pas déduit
 
 - Le travail des personnes d'AWEMA (fondateur compris) : il est payé par les 70 % d'AWEMA.
 - Les investissements et dépenses des autres projets d'AWEMA.
-- L'impôt sur les bénéfices de la société **[À CONFIRMER]**.
+- L'impôt sur les bénéfices de la société : il est payé sur la part d'AWEMA.
 - Les amendes et pénalités.
 
-### Protection de la part des contributeurs (proposition)
+### Protection de la part des contributeurs
 
-- **Plafond global :** les charges déduites ne dépassent pas **50 % des revenus Profoto Pro de la saison** **[PROPOSITION, À CONFIRMER]**. Au-delà, AWEMA paie le reste sur sa propre part.
+- **Plafond global :** les charges déduites ne dépassent pas **50 % des revenus Profoto Pro de la saison**, plafonds du support et du marketing compris. Au-delà, AWEMA paie le reste sur sa propre part.
 - **Transparence :** à chaque fin de saison, AWEMA publie le total des revenus, le total de chaque type de charge et le bénéfice. Les justificatifs peuvent être consultés par l'équipe cœur.
 - **Nouvelle charge :** une charge absente de cette liste ne peut être déduite qu'après avoir été annoncée et ajoutée à la charte, avant la saison où elle s'applique.
+
+Ces règles s'appliquent à la saison 1. Elles peuvent être révisées entre deux saisons : chaque changement est annoncé avant la saison concernée, sans effet rétroactif.
 
 ## 6. Les règles
 
