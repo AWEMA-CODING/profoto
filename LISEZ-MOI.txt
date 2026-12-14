@@ -1,0 +1,56 @@
+SIGNÉ — PAR AWEMA · VERSION DE TEST 0.1
+
+DÉMARRER
+Double-cliquez sur Lancer-SIGNE.cmd (ou le raccourci SIGNÉ — AwemA).
+Gardez les sous-dossiers de l’application ensemble.
+
+PREMIER ESSAI
+1. Dans « Kit de marque », ajoutez votre logo PNG transparent.
+2. Ajoutez éventuellement une seconde variante, plus claire ou plus sombre.
+3. Cliquez sur « Ajouter des photos » ou déposez un dossier JPEG/PNG.
+4. Vérifiez les images signalées. Un clic sur une photo permet de déplacer
+   et redimensionner le logo, choisir sa variante, puis appliquer et valider.
+5. Cliquez sur « Exporter », choisissez un dossier, puis lancez l’export.
+
+Les originaux ne sont jamais écrasés. Chaque lot est écrit dans un nouveau
+sous-dossier SIGNE_... Une session interrompue peut être reprise si les
+photos et réglages n’ont pas changé.
+
+SIGNATURE INVISIBLE
+Activez « Signature invisible » dans le panneau droit et renseignez le
+nom du créateur avant l’export. La détection et l’identification se font
+depuis « Identifier une photo ».
+Le créateur est retrouvé dans le registre de CET ordinateur. Sauvegardez
+ce registre depuis le bouton d’information en haut à droite.
+Une correspondance n’est pas une preuve juridique de propriété.
+La lecture n’est pas garantie après toutes les retouches ou tous les recadrages.
+
+DONNÉES LOCALES
+Photos, logos et analyses ne sont envoyés sur aucun serveur.
+Le projet, les logos importés et le registre restent dans le dossier
+utilisateur de SIGNÉ (AppData/Roaming/AwemA SIGNÉ/atelier, selon Windows).
+Les chemins des photos sont mémorisés ; déplacer les originaux peut
+empêcher un nouvel export. Les miniatures sont calculées sur demande.
+Le profil colorimétrique est utilisé pour convertir en sRGB quand possible.
+L’option de conservation EXIF garde les métadonnées de prise de vue,
+y compris la géolocalisation si le fichier en contient.
+
+PÉRIMÈTRE ACTUEL
+Windows 64 bits · JPEG/PNG · 120 mégapixels maximum par image.
+Placement fondé sur le contraste réel du logo, la texture, la saillance,
+les visages détectés et une position préférée pour l’album.
+L’analyse peut manquer un sujet ou un détail important. Vérifiez les résultats.
+RAW/HEIC/PSD, cloud et registre mondial des créateurs non inclus.
+
+TECHNIQUE
+Cette première version utilise Electron pour la fenêtre de test, React /
+TypeScript pour l’atelier et Python pour le moteur. Le compilateur MSVC
+requis par Tauri n’était pas disponible sur le poste de réalisation.
+OpenCV + YuNet : analyse. Pillow : composition. SQLite : projet / registre.
+Adobe TrustMark Q, BCH_SUPER : identifiant invisible de 40 bits.
+Le modèle invisible est embarqué et son chargement interdit le téléchargement.
+
+VALIDATION
+Les tests et leurs résultats sont dans tests/ et VALIDATION.txt.
+Les licences tierces sont dans licenses/, public/Manrope-LICENSE.txt
+et dans les dossiers des bibliothèques distribuées.

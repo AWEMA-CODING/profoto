@@ -1,0 +1,29 @@
+{
+  "name": "profoto",
+  "version": "0.3.2",
+  "private": true,
+  "description": "Profoto — Studio local de signature, galeries clients et livres photo",
+  "main": "desktop.cjs",
+  "scripts": {
+    "start": "application/SIGNE.exe",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test:ui": "node tests/ui.cjs",
+    "test:online": "node --test online/tests/*.cjs",
+    "online": "node online/start.cjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.1.0",
+    "typescript": "^5.9.0",
+    "electron": "^41.0.0",
+    "playwright": "^1.56.0"
+  }
+}

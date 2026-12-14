@@ -1,0 +1,6 @@
+# Scripts et fichiers de configuration Linux du kit de déploiement : toujours en fins de ligne LF.
+*.sh text eol=lf
+online/deploy/** text eol=lf
+
+# Fichiers de déploiement Docker à la racine.
+.dockerignore text eol=lf
