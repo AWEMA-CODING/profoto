@@ -70,4 +70,4 @@ Les montants versés et la règle de répartition sont publiés à chaque fin de
 - **Tickets étiquetés :** `bon premier ticket`, `aide bienvenue`, `prime`, et un pôle (`interface`, `application-pc`, `moteur-image`, `en-ligne`, `docs`, `design`, `tests`).
 - **Parrainage :** chaque nouvelle personne est jumelée à un parrain ou une marraine pour sa première PR.
 - **Canaux de discussion :** le **forum d'afrocodeurs.org**, le **serveur Discord** (https://discord.gg/HESpjrpyJ) et le **groupe WhatsApp** (https://chat.whatsapp.com/BfD3XW8X48ACQN5V8XkBye). Les décisions sont toujours écrites sur GitHub (tickets, Discussions).
-- **Premier comité de projet :** proposé : **lundi 4 janvier 2027**, au lancement de la saison 1 — **à confirmer**.
+- **Premier comité de projet :** la date de lancement de la saison 1 est choisie tous ensemble, avec les participants, juste après l'annonce du projet.
