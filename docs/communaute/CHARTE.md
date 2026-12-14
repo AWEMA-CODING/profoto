@@ -1,10 +1,8 @@
-# Charte du projet — Focale (futur Kekeli Photo) × AfroCodeurs
+# Charte du projet — Profoto × AfroCodeurs
 
-> **Mise à jour du 14/12 :** AWEMA a décidé de ne plus parler de renommage avant le déploiement de la solution. Le projet garde le nom « Profoto » d'ici là ; les noms « Focale » et « Kekeli Photo » ci-dessous sont en attente.
-
-> Version 0.1 (brouillon du 13/12/2026) — à valider par AWEMA avant publication.
-> **Nom :** « Focale » est le nom de code de la bêta. Le logiciel sortira sous le nom **Kekeli Photo** (« kekeli » veut dire « lumière » en ewe). L'ancien nom « Profoto » est abandonné : c'est déjà une marque connue de matériel photo.
-> Les passages marqués **[À VALIDER]** sont des propositions.
+> Version 0.2 du 14/12/2026. Les passages marqués **[À CONFIRMER]** sont encore des propositions.
+> **Nom :** le projet garde le nom « Profoto » jusqu'au déploiement de la solution (décision AWEMA du 14/12). Un autre nom pourra être choisi ensuite.
+> **AWEMA :** la société n'est pas encore immatriculée. D'ici là, son fondateur agit en son nom personnel pour le projet (accord de contribution compris), puis transférera ses droits et engagements à la société.
 
 ## 1. Pourquoi ce projet
 
@@ -18,7 +16,7 @@ Le logiciel aide les photographes à **livrer leur travail** : galerie de sélec
 |---|---|---|
 | Contenu | Application PC (Windows, Mac), moteur d'image, galeries et livraison depuis le PC, signature et filigrane de base, livre photo de base, **retouche individuelle** (tous les curseurs, recadrage) et **copier-coller simple de réglages** | Service en ligne (lien permanent, stockage, paiement du client), **retouche intelligente** (automatique, visages, harmonisation d'une série), **préréglages de séance**, kits de marque avancés, plusieurs postes, support prioritaire |
 | Licence | **GPL-3.0** | Propriétaire (AWEMA) |
-| Dépôt | Public, organisation GitHub **AfroCodeurs** | Privé, AWEMA |
+| Dépôt | Public : [github.com/AWEMA-CODING/profoto](https://github.com/AWEMA-CODING/profoto) (pourra rejoindre une organisation AfroCodeurs) | Privé, AWEMA |
 | Prix | Gratuit, sans limite de durée, sans filigrane imposé | Abonnement |
 
 **Règle de partage :** tout ce qui fonctionne seul sur le PC du photographe est gratuit. Ce qui demande un serveur, ou qui fait gagner beaucoup de temps à un pro, est payant.
@@ -39,7 +37,7 @@ Une personne rejoint l'équipe cœur après au moins une saison de contributions
 1. **Petits changements :** une demande de fusion (PR), relue par un mainteneur.
 2. **Gros changements** (architecture, nouvelle fonction majeure, frontière gratuit/payant) : une **RFC**, c'est-à-dire une courte proposition écrite publiée dans GitHub Discussions. Une semaine de discussion, puis décision.
 3. **En cas de désaccord,** AWEMA tranche et explique sa décision par écrit.
-4. Quand la communauté aura grandi, un **comité** élu parmi les contributeurs actifs pourra prendre ces décisions **[À VALIDER : échéance]**.
+4. Quand la communauté aura grandi, un **comité** élu parmi les contributeurs actifs pourra prendre ces décisions **[À CONFIRMER : échéance]**.
 
 ## 5. Ce que chacun y gagne
 
@@ -47,9 +45,10 @@ Une personne rejoint l'équipe cœur après au moins une saison de contributions
   - nom dans la liste des contributeurs de l'application et du site ;
   - projet présenté dans l'Atlas des solutions d'AfroCodeurs ;
   - **attestation de contribution** signée par AWEMA à la fin de chaque saison.
-- **Partage des revenus :** **15 %** des revenus d'abonnement encaissés vont dans une **cagnotte de contributions**, répartie à la fin de chaque saison selon une règle publique :
+- **Partage des revenus :** sur les revenus des abonnements Profoto Pro encaissés, **70 % vont à AWEMA** et **30 % vont dans une cagnotte de contributions**, répartie entre les contributeurs à la fin de chaque saison selon une règle publique :
   - primes sur les tickets marqués « prime » ;
   - part au prorata des contributions validées.
+  - **[À CONFIRMER]** : revenus comptés avant ou après les frais (serveur, frais de paiement) ; part de la cagnotte réservée aux primes ; ce qui compte comme « contribution validée » (PR fusionnée, ticket fermé, relecture, test photographe).
 - **Missions payées :** les contributeurs actifs sont sollicités en priorité pour les missions rémunérées sur l'offre payante, sous contrat de prestation.
 - **Apprentissage :** parrainage, relecture de code par des personnes plus expérimentées, travail sur un vrai produit en production.
 
@@ -70,4 +69,5 @@ Les montants versés et la règle de répartition sont publiés à chaque fin de
 - **Un point écrit chaque semaine** dans GitHub Discussions : ce qui est fait, ce qui bloque.
 - **Tickets étiquetés :** `bon premier ticket`, `aide bienvenue`, `prime`, et un pôle (`interface`, `application-pc`, `moteur-image`, `en-ligne`, `docs`, `design`, `tests`).
 - **Parrainage :** chaque nouvelle personne est jumelée à un parrain ou une marraine pour sa première PR.
-- **Canal de discussion :** **[À VALIDER : Discord AfroCodeurs ou groupe WhatsApp]**.
+- **Canaux de discussion :** le **forum d'afrocodeurs.org**, le **serveur Discord** et le **groupe WhatsApp** du projet **[À CONFIRMER : liens d'invitation]**. Les décisions sont toujours écrites sur GitHub (tickets, Discussions).
+- **Premier comité de projet :** proposé : **lundi 4 janvier 2027**, au lancement de la saison 1 — **à confirmer**.
