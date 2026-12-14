@@ -48,11 +48,55 @@ Une personne rejoint l'équipe cœur après au moins une saison de contributions
 - **Partage des revenus :** sur le **bénéfice** des abonnements Profoto Pro (revenus encaissés moins les frais), **70 % vont à AWEMA** et **30 % vont dans une cagnotte de contributions**, répartie entre les contributeurs à la fin de chaque saison selon une règle publique :
   - primes sur les tickets marqués « prime » ;
   - part au prorata des contributions validées.
-  - **[À CONFIRMER]** : liste des frais déduits pour calculer le bénéfice (serveur, frais de paiement, impôts, salaires ?) ; part de la cagnotte réservée aux primes ; ce qui compte comme « contribution validée » (PR fusionnée, ticket fermé, relecture, test photographe).
+  - **[À CONFIRMER]** : part de la cagnotte réservée aux primes ; ce qui compte comme « contribution validée » (PR fusionnée, ticket fermé, relecture, test photographe).
+  - Le bénéfice est calculé selon le § 5 bis.
 - **Missions payées :** les contributeurs actifs sont sollicités en priorité pour les missions rémunérées sur l'offre payante, sous contrat de prestation.
 - **Apprentissage :** parrainage, relecture de code par des personnes plus expérimentées, travail sur un vrai produit en production.
 
 Les montants versés et la règle de répartition sont publiés à chaque fin de saison.
+
+## 5 bis. Calcul du bénéfice partagé
+
+**Bénéfice de la saison = revenus Profoto Pro encaissés pendant la saison − charges déduites (liste ci-dessous).** Les contributeurs reçoivent 30 % de ce bénéfice. S'il est nul ou négatif, la cagnotte de la saison est vide : la perte n'est pas reportée sur les saisons suivantes **[À CONFIRMER]**.
+
+Seules les charges **liées à Profoto Pro** sont déduites. Quand une dépense sert aussi à d'autres projets d'AWEMA (le serveur, par exemple), seule la part de Profoto est comptée, selon son usage réel (espace disque, puissance de calcul) ou, à défaut, une part fixe publiée à l'avance.
+
+### Charges déduites dès maintenant
+
+| Charge | Exemples | Règle de calcul |
+|---|---|---|
+| Hébergement | Serveur, nom de domaine, certificats | Au réel sur facture ; part de Profoto si le serveur est partagé |
+| Sauvegardes | Stockage des sauvegardes hors serveur | Au réel sur facture ; part de Profoto |
+| E-mails du service | Envoi des e-mails aux clients (mot de passe oublié, galerie prête) | Au réel sur facture |
+| Frais de paiement | Commissions Wave, mobile money, carte bancaire | Au réel, transaction par transaction |
+| Remboursements et impayés | Abonnement remboursé, paiement annulé | Au réel |
+| Taxes sur les ventes | TVA ou taxe équivalente, si AWEMA y est soumise | Au réel, selon la déclaration |
+| Comptes et outils obligatoires | Certificat de signature de l'application Windows, compte développeur Apple | Au réel sur facture, réparti sur la durée du certificat ou du compte |
+
+### Charges qui s'ajouteront avec la croissance
+
+| Charge | Quand | Règle de calcul |
+|---|---|---|
+| Stockage et trafic des galeries | Quand les galeries en ligne grossissent | Au réel sur facture |
+| Calcul de la retouche intelligente | Si une partie du calcul passe sur un serveur ou un service payant (carte graphique, API) | Au réel sur facture |
+| Support aux clients Pro | Quand une ou plusieurs personnes sont payées pour répondre aux photographes | Au réel, avec un plafond en % des revenus **[À CONFIRMER]** |
+| Missions payées sur Profoto Pro | Travaux confiés sous contrat de prestation (voir § 5) | Au réel sur facture, budget annoncé avant la mission |
+| Marketing et acquisition | Publicité, salons, démonstrations | Sur budget annoncé avant la saison, avec un plafond en % des revenus **[À CONFIRMER]** |
+| Nouveaux pays | Moyens de paiement locaux, adaptation aux règles du pays, traduction professionnelle | Au réel, sur budget annoncé avant la dépense |
+| Comptabilité et juridique | Expert-comptable, juriste, création et tenue de la société | Au réel sur facture ; part de Profoto si la dépense couvre plusieurs projets |
+
+### Ce qui n'est pas déduit (proposition)
+
+- Le travail des personnes d'AWEMA (fondateur compris) : il est payé par les 70 % d'AWEMA.
+- Les investissements et dépenses des autres projets d'AWEMA.
+- L'impôt sur les bénéfices de la société **[À CONFIRMER]**.
+- Les amendes et pénalités.
+
+### Protection de la part des contributeurs (proposition)
+
+- **Plafond global :** les charges déduites ne dépassent pas **50 % des revenus Profoto Pro de la saison** **[PROPOSITION, À CONFIRMER]**. Au-delà, AWEMA paie le reste sur sa propre part.
+- **Transparence :** à chaque fin de saison, AWEMA publie le total des revenus, le total de chaque type de charge et le bénéfice. Les justificatifs peuvent être consultés par l'équipe cœur.
+- **Nouvelle charge :** une charge absente de cette liste ne peut être déduite qu'après avoir été annoncée et ajoutée à la charte, avant la saison où elle s'applique.
 
 ## 6. Les règles
 
