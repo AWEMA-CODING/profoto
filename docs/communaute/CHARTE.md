@@ -45,10 +45,10 @@ Une personne rejoint l'équipe cœur après au moins une saison de contributions
   - nom dans la liste des contributeurs de l'application et du site ;
   - projet présenté dans l'Atlas des solutions d'AfroCodeurs ;
   - **attestation de contribution** signée par AWEMA à la fin de chaque saison.
-- **Partage des revenus :** sur les revenus des abonnements Profoto Pro encaissés, **70 % vont à AWEMA** et **30 % vont dans une cagnotte de contributions**, répartie entre les contributeurs à la fin de chaque saison selon une règle publique :
+- **Partage des revenus :** sur le **bénéfice** des abonnements Profoto Pro (revenus encaissés moins les frais), **70 % vont à AWEMA** et **30 % vont dans une cagnotte de contributions**, répartie entre les contributeurs à la fin de chaque saison selon une règle publique :
   - primes sur les tickets marqués « prime » ;
   - part au prorata des contributions validées.
-  - **[À CONFIRMER]** : revenus comptés avant ou après les frais (serveur, frais de paiement) ; part de la cagnotte réservée aux primes ; ce qui compte comme « contribution validée » (PR fusionnée, ticket fermé, relecture, test photographe).
+  - **[À CONFIRMER]** : liste des frais déduits pour calculer le bénéfice (serveur, frais de paiement, impôts, salaires ?) ; part de la cagnotte réservée aux primes ; ce qui compte comme « contribution validée » (PR fusionnée, ticket fermé, relecture, test photographe).
 - **Missions payées :** les contributeurs actifs sont sollicités en priorité pour les missions rémunérées sur l'offre payante, sous contrat de prestation.
 - **Apprentissage :** parrainage, relecture de code par des personnes plus expérimentées, travail sur un vrai produit en production.
 
@@ -69,5 +69,5 @@ Les montants versés et la règle de répartition sont publiés à chaque fin de
 - **Un point écrit chaque semaine** dans GitHub Discussions : ce qui est fait, ce qui bloque.
 - **Tickets étiquetés :** `bon premier ticket`, `aide bienvenue`, `prime`, et un pôle (`interface`, `application-pc`, `moteur-image`, `en-ligne`, `docs`, `design`, `tests`).
 - **Parrainage :** chaque nouvelle personne est jumelée à un parrain ou une marraine pour sa première PR.
-- **Canaux de discussion :** le **forum d'afrocodeurs.org**, le **serveur Discord** et le **groupe WhatsApp** du projet **[À CONFIRMER : liens d'invitation]**. Les décisions sont toujours écrites sur GitHub (tickets, Discussions).
+- **Canaux de discussion :** le **forum d'afrocodeurs.org**, le **serveur Discord** (https://discord.gg/HESpjrpyJ) et le **groupe WhatsApp** (https://chat.whatsapp.com/BfD3XW8X48ACQN5V8XkBye). Les décisions sont toujours écrites sur GitHub (tickets, Discussions).
 - **Premier comité de projet :** proposé : **lundi 4 janvier 2027**, au lancement de la saison 1 — **à confirmer**.
