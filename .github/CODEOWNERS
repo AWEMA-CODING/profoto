@@ -1,8 +1,9 @@
 # Responsables par partie du code (rôles de docs/communaute/DECOUPAGE-EQUIPE.md §4).
-# À compléter quand les équipes GitHub existent : décommentez chaque ligne et remplacez l'équipe par la vraie.
+# Tant que les équipes GitHub des rôles n'existent pas, AWEMA (@codescooper) relit tout.
+# Quand une équipe existe, avec un accès en écriture au dépôt : décommentez sa ligne et remplacez l'équipe par la vraie.
 # Une ligne invalide bloque les relectures automatiques : ne décommentez qu'avec des équipes qui existent.
 
-# *                         équipe-awema
+*                         @codescooper
 # /package.json /desktop.cjs /preload.cjs /updater.cjs /version.cjs /scripts/   équipe-r1-construction
 # /engine/                   équipe-r2-moteur
 # /engine/retouch.py /app/Retouch.tsx /app/retouch.css   équipe-r3-retouche
