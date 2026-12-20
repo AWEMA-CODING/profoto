@@ -49,7 +49,7 @@ app.whenReady().then(async()=>{
    const selected=await dialog.showSaveDialog(win,{title:'Exporter le livre photo',defaultPath:path.join(app.getPath('documents'),safeTitle+'.pdf'),filters:[{name:'Livre photo PDF',extensions:['pdf']}]});
    if(selected.canceled||!selected.filePath)return {canceled:true};
    const destination=/\.pdf$/i.test(selected.filePath)?selected.filePath:selected.filePath+'.pdf';
-   const tempDir=fs.mkdtempSync(path.join(app.getPath('temp'),'signe-album-'));let printWindow;
+   const tempDir=fs.mkdtempSync(path.join(fs.realpathSync.native(app.getPath('temp')),'signe-album-'));let printWindow;
    try{
     const imageFiles=[];const maxDimension=Math.ceil(Math.max(...dimensions)/25.4*300);html=renderHtml(book,{allowLocalImages:true,imageSource:p=>{let im=nativeImage.createFromPath(p.path);if(im.isEmpty())throw Error('Photo illisible : '+p.name);const size=im.getSize();if(Math.max(size.width,size.height)>maxDimension)im=im.resize(size.width>=size.height?{width:maxDimension,quality:'best'}:{height:maxDimension,quality:'best'});const png=path.extname(p.path).toLowerCase()==='.png';const name='img-'+p.id+(png?'.png':'.jpg');const filename=path.join(tempDir,name);fs.writeFileSync(filename,png?im.toPNG():im.toJPEG(95));imageFiles.push(filename);return name;}});const htmlFile=path.join(tempDir,'book.html');fs.writeFileSync(htmlFile,html,'utf8');const allowedPrintUrls=new Set([htmlFile,...imageFiles].map(f=>require('node:url').pathToFileURL(f).href));
     const printSession=session.fromPartition('photobook-print-'+Date.now());printSession.setPermissionRequestHandler((_wc,_p,cb)=>cb(false));printSession.webRequest.onBeforeRequest((details,cb)=>cb({cancel:!allowedPrintUrls.has(details.url)}));
