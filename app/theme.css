@@ -1,0 +1,13 @@
+/* Sélecteur d'apparence (rail de gauche) + ligne de la palette Ctrl K */
+.rail-theme{display:flex;gap:2px;padding:2px;margin-top:14px;border:1px solid #34363b;border-radius:8px;width:max-content}
+.rail-theme>button{display:grid;place-items:center;width:30px;height:26px;padding:0;border:1px solid transparent;border-radius:6px;background:none;color:#a0a8b5;cursor:pointer;transition:background .14s ease,color .14s ease,border-color .14s ease}
+.rail-theme>button:hover{color:#f3f1ec}
+.rail-theme>button[aria-checked=true]{background:#24262a;border-color:#6b6f78;color:#f3f1ec}
+.rail-theme>button:focus-visible{outline:2px solid #c8a77a;outline-offset:1px}
+html[data-rail=collapsed] .rail-theme{flex-direction:column;margin-left:-8px}
+html[data-rail=collapsed] .rail-theme>button{width:34px;height:30px}
+.theme-annonce{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.command-results>button.command-theme>svg:last-child{margin-left:0}
+.command-results>button.command-theme{transition:background .14s ease,color .14s ease}
+.command-results>button.command-theme:focus-visible{outline:2px solid #c8a77a;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.rail-theme>button,.command-results>button.command-theme{transition:none}}

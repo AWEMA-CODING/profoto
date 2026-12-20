@@ -1,0 +1,5 @@
+/* Mode clair : corrections écrites à la main, là où la fabrique (scripts/theme-clair.cjs) ne suffit pas. */
+@scope (:root[data-theme=clair]){
+/* Avec l'or clair, le navigateur noircit la piste des curseurs et des barres de progression : or plus soutenu. */
+:scope input[type=range],:scope progress{accent-color:#8f6f3e}
+}
