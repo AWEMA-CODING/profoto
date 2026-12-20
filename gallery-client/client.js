@@ -1,4 +1,12 @@
 const base=location.pathname.replace(/\/$/,''),$=id=>document.getElementById(id);let state,busy=false,onlySelected=false,zoomIndex=-1;
+// Animation d'ouverture : une fois par visite, passable au toucher ou au clavier ; jamais si le système demande de réduire
+// les animations, ni sous un outil de test. localStorage profoto.intro = force la rejoue à chaque chargement (démonstration).
+(()=>{const layer=$('intro'),root=document.documentElement;if(!layer)return;let seen=false,forced=false;try{forced=localStorage.getItem('profoto.intro')==='force';seen=sessionStorage.getItem('profoto.intro.jouee')==='1';}catch{}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||(!forced&&(seen||navigator.webdriver))){layer.remove();return;}
+ try{sessionStorage.setItem('profoto.intro.jouee','1');}catch{}
+ const end=()=>{layer.remove();root.classList.remove('intro-play');removeEventListener('keydown',end,true);};
+ layer.addEventListener('animationend',e=>{if(e.target===layer)end();});layer.addEventListener('click',end);addEventListener('keydown',end,true);
+ root.classList.add('intro-play');setTimeout(end,parseFloat(getComputedStyle(layer).getPropertyValue('--intro'))*1000+2500);})(); // filet de sécurité large : la première image peut tarder, la fin normale est animationend
 const message=text=>{$('message').textContent=text;};
 const money=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ')+' F';
 const plural=(n,word)=>n+' '+word+(n>1?'s':'');

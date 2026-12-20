@@ -1,0 +1,11 @@
+Dessin de l'appareil photo de l'animation d'ouverture
+(app/intro-appareil.svg, repris dans gallery-client/index.html)
+
+Source : banque d'images Pixabay (pixabay.com), image « camera » n° 32871
+du compte Clker-Free-Vector-Images
+(fichier d'origine : clker-free-vector-images-camera-32871.svg).
+Licence : celle que Pixabay applique à cette image ; à faire confirmer par l'équipe
+avant fusion.
+
+Modifications : inscriptions retirées, voyant recoloré dans le doré de la charte,
+nombres arrondis à deux décimales.

@@ -6,3 +6,18 @@
 .quote{position:fixed;bottom:86px;left:6vw;z-index:6;width:min(420px,88vw);background:#1b222d;border:1px solid #4a5a70;border-radius:6px;padding:18px 20px;box-shadow:0 10px 30px #0008}.quote h3{margin:0 0 12px;font-size:13px;font-weight:600;color:#e6e9ee}.quote dl{margin:0;display:grid;gap:8px}.quote dl>div{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#b8c2cf}.quote dt span{display:block;font-size:11px;color:#8e9aab}.quote dd{margin:0;font-variant-numeric:tabular-nums;color:#e6e9ee}.quote .line{padding-top:8px;border-top:1px dashed #3a4656}.quote .total{padding-top:10px;border-top:1px solid #5a6b82;font-size:14px;font-weight:600}.quote .total dd{color:#f0c98f}
 @media(max-width:550px){.offer{grid-template-columns:1fr;padding:16px;gap:12px}.offer-included strong{font-size:22px}.price{padding:8px 10px}.mode{margin:0 8px 10px}.mode button{font-size:10px;min-height:40px}#summary-extra{font-size:10px}.quote{bottom:80px;left:4vw;width:92vw}#counter{max-width:none}}
 .zoom-quality{color:var(--muted);font-size:12px}#zoom-download{margin-left:auto}
+/* Animation d'ouverture (version légère, CSS pur). Durée : --intro. Lancée par client.js, qui pose la classe intro-play. */
+#intro{display:none;position:fixed;inset:0;z-index:20;overflow:hidden;cursor:pointer;background:#111214;--intro:3s}
+.intro-play #intro{display:block;animation:intro-out var(--intro) linear both}
+#intro svg{position:absolute;left:50%;top:44%;width:min(68vw,320px);height:auto;transform:translate(-60.68%,-59.84%);transform-origin:60.68% 59.84%;will-change:transform}
+.intro-play #intro svg{animation:intro-cam var(--intro) both}
+#intro-mark{position:absolute;left:0;right:0;bottom:16%;margin:0;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.2;letter-spacing:.32em;color:#f3f1ec;opacity:0}
+#intro-mark span{display:block;margin-top:8px;font-family:'Segoe UI',Arial,sans-serif;font-size:8px;letter-spacing:.3em;color:var(--accent)}
+.intro-play #intro-mark{animation:intro-mark var(--intro) both}
+#intro-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 30%,#fff 0%,#fff7ea 22%,rgba(255,240,214,.85) 45%,rgba(255,236,205,.55) 100%)}
+.intro-play #intro-flash{animation:intro-flash var(--intro) both}
+@keyframes intro-cam{0%{transform:translate(-60.68%,-59.84%) perspective(900px) rotateY(-540deg) rotateX(14deg) scale(.78);animation-timing-function:cubic-bezier(.25,1,.5,1)}50%,58.3%{transform:translate(-60.68%,-59.84%) perspective(900px) rotateY(0deg) rotateX(0deg) scale(1);animation-timing-function:cubic-bezier(.32,0,.67,0)}81.7%,100%{transform:translate(-60.68%,-59.84%) perspective(900px) rotateY(0deg) rotateX(0deg) scale(46)}}
+@keyframes intro-mark{0%,8.3%{opacity:0;transform:translateY(14px)}28.3%,48.7%{opacity:1;transform:none}56%,100%{opacity:0;transform:none}}
+@keyframes intro-flash{0%,53.3%{opacity:0}55.3%{opacity:1}69.3%,100%{opacity:0}}
+@keyframes intro-out{0%,80.7%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#intro{display:none!important}}
