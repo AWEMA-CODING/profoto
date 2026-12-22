@@ -1,9 +1,0 @@
-GSAP (GreenSock Animation Platform) - https://gsap.com
-Copyright Webflow, Inc.
-
-GSAP n'est pas distribué sous une licence libre. Son usage est régi par la
-« Standard "No Charge" GSAP License » :
-https://gsap.com/standard-license
-
-Profoto l'utilise sans modification, uniquement pour l'animation d'ouverture
-(app/Intro.tsx et app/introScene.ts).

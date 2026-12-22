@@ -1,14 +1,13 @@
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {SVGLoader} from 'three/examples/jsm/loaders/SVGLoader.js';
-import gsap from 'gsap';
 import appareilSvg from './intro-appareil.svg?raw';
+import {freiner,lancer,lancerFreiner,lineaire,type Piste} from './introChrono';
 
 // Appareil photo 3D de l'animation d'ouverture. Le dessin (app/intro-appareil.svg) est une vue de face : le boîtier
 // est sa silhouette épaissie, le dessin est posé sur la face avant, l'objectif est un cylindre qui dépasse.
-// Chargé à la demande par app/Intro.tsx, qui fournit la chronologie et reçoit GSAP d'ici. Aucun accès réseau.
-export {gsap};
-export type Scene={ajouter:(tl:gsap.core.Timeline)=>void;liberer:()=>void};
+// Chargé à la demande par app/Intro.tsx, qui joue les pistes d'ici dans sa chronologie. Aucun accès réseau.
+export type Scene={pistes:Piste[];rendre:()=>void;liberer:()=>void};
 // Repères du dessin, en unités du SVG : taille, centre et rayon de l'objectif, rayon du diaphragme, tête du flash.
 const W=617.15,H=471.26,LX=374.5,LY=282,LR=170,IR=84,FX=372,FY=74;
 // Centre de l'objectif en pourcentage de l'image : la version à plat tourne et zoome autour de ce point.
@@ -84,23 +83,18 @@ export async function creerScene3d(toile:HTMLCanvasElement):Promise<Scene>{
   observateur=new ResizeObserver(ajuster);observateur.observe(cadre);
   camera.position.set(0,.5,10.2);ajuster();
 
-  const ajouter=(tl:gsap.core.Timeline)=>{
-   tl.eventCallback('onUpdate',rendre); // la scène occupe l'unique « onUpdate » de la chronologie : Intro.tsx ne doit pas en poser
-   tl.fromTo(appareil.rotation,{y:-Math.PI*2.3,x:.2,z:-.06},{y:0,x:0,z:0,duration:1.5,ease:'power3.out'},0)
-     .fromTo(appareil.position,{y:-.4},{y:0,duration:1.5,ease:'power2.out'},0)
-     .fromTo(appareil.scale,{x:.8,y:.8,z:.8},{x:1,y:1,z:1,duration:1.3,ease:'power2.out'},0)
-     .to(camera.position,{y:0,duration:.5,ease:'power2.inOut'},1.2)
-     .fromTo(regard,{y:.25},{y:0,duration:.5,ease:'power2.inOut'},1.2)
-     .fromTo(lampe,{opacity:0},{opacity:1,duration:.05,ease:'none'},1.58)
-     .to(lampe,{opacity:0,duration:.35,ease:'power2.out'},1.63)
-     .fromTo(flash,{intensity:0},{intensity:90,duration:.05,ease:'none'},1.58)
-     .to(flash,{intensity:0,duration:.35,ease:'power2.out'},1.63)
-     .to(camera.position,{z:.3,duration:.7,ease:'power2.in'},1.75)
-     .fromTo(camera,{fov:30},{fov:82,duration:.7,ease:'power1.in'},1.75)
-     .fromTo(diaphragme,{opacity:1},{opacity:0,duration:.12,ease:'none'},2.27)
-     .fromTo(fond,{opacity:1},{opacity:0,duration:.1,ease:'none'},2.33);
-   rendre();
-  };
-  return {ajouter,liberer};
+  // Mouvements de la scène, en secondes : l'appareil tourne et se pose, la caméra se centre, flash, plongée dans l'objectif.
+  // « rendre » redessine la scène : la chronologie l'appelle après chaque mise à jour.
+  const tour=freiner(4),pose=freiner(3),centrage=lancerFreiner(3),extinction=freiner(3);
+  const pistes:Piste[]=[
+   [0,1.5,-Math.PI*2.3,0,tour,v=>{appareil.rotation.y=v;}],[0,1.5,.2,0,tour,v=>{appareil.rotation.x=v;}],[0,1.5,-.06,0,tour,v=>{appareil.rotation.z=v;}],
+   [0,1.5,-.4,0,pose,v=>{appareil.position.y=v;}],[0,1.3,.8,1,pose,v=>{appareil.scale.setScalar(v);}],
+   [1.2,.5,.5,0,centrage,v=>{camera.position.y=v;}],[1.2,.5,.25,0,centrage,v=>{regard.y=v;}],
+   [1.58,.05,0,1,lineaire,v=>{lampe.opacity=v;}],[1.63,.35,1,0,extinction,v=>{lampe.opacity=v;}],
+   [1.58,.05,0,90,lineaire,v=>{flash.intensity=v;}],[1.63,.35,90,0,extinction,v=>{flash.intensity=v;}],
+   [1.75,.7,10.2,.3,lancer(3),v=>{camera.position.z=v;}],[1.75,.7,30,82,lancer(2),v=>{camera.fov=v;}],
+   [2.27,.12,1,0,lineaire,v=>{diaphragme.opacity=v;}],[2.33,.1,1,0,lineaire,v=>{fond.opacity=v;}],
+  ];
+  return {pistes,rendre,liberer};
  }catch(e){liberer();throw e;} // rien ne reste alloué si la construction échoue en cours de route
 }

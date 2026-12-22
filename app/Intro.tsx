@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import type gsap from 'gsap'; // type seulement : GSAP arrive avec ./introScene, à la demande
+import {chronologie,freiner,lancer,lineaire,type Chrono,type Piste} from './introChrono';
 import './intro.css';
 
 // Animation d'ouverture (3 s) : l'appareil tourne, flash, plongée dans l'objectif, arrivée dans l'application.
@@ -14,50 +14,49 @@ function doitJouer(){
  if(reglage==='force')return true; // tests et démonstrations : joue même sous un outil de test
  return !navigator.webdriver;
 }
-type Gsap=typeof gsap;type Chrono=gsap.core.Timeline;type Ajout=(tl:Chrono)=>void;
 // Version à plat : la même image, sans 3D. Utilisée si la scène 3D ne peut pas démarrer.
-const ajouterPlat=(g:Gsap,image:HTMLImageElement,centre:{x:number;y:number}):Ajout=>tl=>{
- g.set(image,{xPercent:-centre.x,yPercent:-centre.y,transformOrigin:centre.x+'% '+centre.y+'%'});
- tl.fromTo(image,{rotationY:-540,rotationX:14,scale:.78},{rotationY:0,rotationX:0,scale:1,duration:1.5,ease:'power3.out'},0)
-   .to(image,{scale:46,duration:.7,ease:'power2.in'},1.75);
+// L'image tourne et grossit autour du centre de l'objectif, placé au milieu de la fenêtre.
+const pistesPlat=(image:HTMLImageElement,centre:{x:number;y:number}):Piste[]=>{
+ const etat={tourY:0,tourX:0,taille:1},tour=freiner(4);
+ const poser=(cle:keyof typeof etat)=>(v:number)=>{etat[cle]=v;image.style.transform=`translate(${-centre.x}%,${-centre.y}%) rotateY(${etat.tourY}deg) rotateX(${etat.tourX}deg) scale(${etat.taille})`;};
+ image.style.transformOrigin=centre.x+'% '+centre.y+'%';
+ return [[0,1.5,-540,0,tour,poser('tourY')],[0,1.5,14,0,tour,poser('tourX')],[0,1.5,.78,1,tour,poser('taille')],[1.75,.7,1,46,lancer(3),poser('taille')]];
 };
 export function Intro(){
  // mode : « attente » pendant le chargement, puis « 3d », ou « plat » si la 3D échoue.
  const [visible,setVisible]=useState(doitJouer),[mode,setMode]=useState<'attente'|'3d'|'plat'>('attente');
  const couche=useRef<HTMLDivElement>(null),voile=useRef<HTMLDivElement>(null),toile=useRef<HTMLCanvasElement>(null),dessin=useRef<HTMLImageElement>(null),marque=useRef<HTMLDivElement>(null),eclair=useRef<HTMLDivElement>(null),actions=useRef<HTMLDivElement>(null),chrono=useRef<Chrono|null>(null);
- const passer=()=>{if(chrono.current)chrono.current.progress(1);else setVisible(false);};
+ const passer=()=>{if(chrono.current)chrono.current.finir();else setVisible(false);};
  useEffect(()=>{
   if(!visible)return;
   sessionStorage.setItem(JOUEE,'1');
   let vivant=true,liberer=()=>{};
   const avant=document.activeElement as HTMLElement|null;couche.current?.focus(); // le clavier va à la couche, pas à l'application cachée dessous ; il retrouve sa place à la fin
-  import('./introScene').then(async({gsap:g,creerScene3d,urlAppareil,CENTRE})=>{
+  import('./introScene').then(async({creerScene3d,urlAppareil,CENTRE})=>{
    if(!vivant)return;
-   let ajouter:Ajout;
-   try{const scene=await creerScene3d(toile.current!);if(!vivant){scene.liberer();return;}liberer=scene.liberer;ajouter=scene.ajouter;setMode('3d');}
+   let pistes:Piste[],rendre=()=>{};
+   try{const scene=await creerScene3d(toile.current!);if(!vivant){scene.liberer();return;}liberer=scene.liberer;pistes=scene.pistes;rendre=scene.rendre;setMode('3d');}
    catch(e){
     if(!vivant)return;
     console.warn('Intro : scène 3D indisponible, version à plat.',e);
     const url=urlAppareil();liberer=()=>URL.revokeObjectURL(url);dessin.current!.src=url;
-    ajouter=ajouterPlat(g,dessin.current!,CENTRE);setMode('plat');
+    pistes=pistesPlat(dessin.current!,CENTRE);setMode('plat');
    }
    const rayon=Math.hypot(innerWidth,innerHeight)/2*1.04;
-   const tl=g.timeline({onComplete:()=>{if(vivant)setVisible(false);}});
-   tl.fromTo(marque.current,{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:'power2.out'},.25)
-     .to(marque.current,{opacity:0,duration:.22,ease:'power1.in'},1.46)
-     .fromTo(eclair.current,{opacity:0},{opacity:1,duration:.06,ease:'none'},1.6)
-     .to(eclair.current,{opacity:0,duration:.42,ease:'power2.out'},1.66)
-     .to(actions.current,{opacity:0,duration:.15,ease:'none'},2.2)
-     .set(voile.current,{visibility:'visible'},2.38)
-     .fromTo(voile.current,{'--flou':'10px'},{'--flou':'0px',duration:.58,ease:'power2.out',immediateRender:false},2.4)
-     .fromTo(couche.current,{'--trou':'0px'},{'--trou':rayon+'px',duration:.55,ease:'power2.out'},2.42)
-     .set({},{},3);
-   ajouter(tl);chrono.current=tl;
+   // Autour de la scène, en secondes : le nom apparaît puis s'efface, éclair, puis la couche s'ouvre en rond sur l'application, d'abord floue.
+   const m=marque.current!.style,e=eclair.current!.style,a=actions.current!.style,v=voile.current!.style,c=couche.current!.style,douce=freiner(3);
+   chrono.current=chronologie(3,[...pistes,
+    [.25,.6,0,1,douce,x=>{m.opacity=''+x;}],[.25,.6,14,0,douce,x=>{m.transform='translateY('+x+'px)';}],[1.46,.22,1,0,lancer(2),x=>{m.opacity=''+x;}],
+    [1.6,.06,0,1,lineaire,x=>{e.opacity=''+x;}],[1.66,.42,1,0,douce,x=>{e.opacity=''+x;}],
+    [2.2,.15,1,0,lineaire,x=>{a.opacity=''+x;}],
+    [2.38,0,0,1,lineaire,x=>{v.visibility=x?'visible':'hidden';}],[2.4,.58,10,0,douce,x=>{v.setProperty('--flou',x+'px');}],
+    [2.42,.55,0,rayon,douce,x=>{c.setProperty('--trou',x+'px');}],
+   ],rendre,()=>{if(vivant)setVisible(false);});
   }).catch(e=>{console.warn('Intro : animation abandonnée.',e);if(vivant)setVisible(false);}); // module introuvable ou erreur imprévue : on ouvre l'application sans animation
   // Pendant l'animation, aucune touche n'atteint l'application : Échap passe, Tab alterne entre la couche et « Ne plus afficher ».
   const touche=(e:KeyboardEvent)=>{e.stopPropagation();if(e.key==='Tab'){e.preventDefault();const bouton=couche.current?.querySelector('button');(document.activeElement===bouton?couche.current:bouton)?.focus();}else if(e.key==='Escape'){e.preventDefault();passer();}};
   window.addEventListener('keydown',touche,true);
-  return()=>{vivant=false;window.removeEventListener('keydown',touche,true);chrono.current?.kill();chrono.current=null;liberer();avant?.focus?.();};
+  return()=>{vivant=false;window.removeEventListener('keydown',touche,true);chrono.current?.arreter();chrono.current=null;liberer();avant?.focus?.();};
  },[visible]);
  if(!visible)return null;
  return <>
