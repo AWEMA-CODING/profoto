@@ -32,7 +32,7 @@ Le sombre reste le mode par défaut. Le mode clair se choisit dans le rail (Somb
 
 Les feuilles sombres ne changent pas. `app/theme-clair.css` est fabriqué à partir d’elles par `node scripts/theme-clair.cjs` : après avoir ajouté ou changé une couleur dans une feuille de `app/`, relancer cette commande, puis vérifier l’écran en clair. Les corrections à la main vont dans `app/theme-clair-retouches.css`. Pour la galerie client, le bloc clair est écrit à la main dans `gallery-client/client.css`.
 
-Limite connue : au lancement, la fenêtre et la galerie s’affichent un court instant en sombre avant de passer en clair.
+Au lancement, le mode clair est posé avant le premier affichage : `public/theme-initial.js`, chargé en tête de `index.html`, reprend la règle de `app/theme.ts` (fichier à part, car la CSP interdit les scripts écrits dans la page), et la fenêtre s’ouvre avec le fond du dernier mode affiché. Limite connue : la galerie client peut encore s’afficher un court instant en sombre avant de passer en clair.
 
 ## Typographie
 Manrope locale (licence déjà présente) pour les actions et informations. Georgia système pour les titres éditoriaux et noms de séances. Chiffres tabulaires. Titres 24–51 px desktop, textes de production relevés après inspection (principal 12–14, secondaire 10–12 selon densité). Pas de police distante.

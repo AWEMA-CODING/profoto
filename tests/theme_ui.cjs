@@ -22,15 +22,24 @@ const path=require('node:path');const fs=require('node:fs');const assert=require
  const errors=[];let app=await lancer();
  try{
  let page=await app.firstWindow();page.on('pageerror',e=>errors.push(e.message));await page.getByRole('heading',{name:'Votre studio.',exact:true}).waitFor();
+ // Fond de la fenêtre elle-même (visible avant que la page ne s'affiche) ; il suit le mode avec un léger délai.
+ const fondFenetre=async attendu=>{let f;for(let i=0;i<40;i++){f=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].getBackgroundColor().toLowerCase());if(f===attendu)break;await new Promise(r=>setTimeout(r,50));}return f;};
  // 1. premier lancement
+ assert.equal(await fondFenetre('#111214'),'#111214','Au premier lancement, le fond de la fenêtre doit être sombre.');
  assert.equal(await theme(page),null,'Au premier lancement, aucun attribut data-theme ne doit être posé.');
  await radio(page,'Sombre').waitFor();await coche(page,'Sombre');assert.equal(await cle(page),null,'Au premier lancement, la clé profoto.theme doit être absente.');
  // 2. clic Clair
  await radio(page,'Clair').click();
  assert.equal(await theme(page),'clair','Le clic sur « Clair » doit poser data-theme="clair".');assert.equal(await cle(page),'clair','La clé profoto.theme doit valoir « clair ».');await coche(page,'Clair');
+ assert.equal(await fondFenetre('#f3f1ec'),'#f3f1ec','En mode clair, le fond de la fenêtre doit devenir clair.');
  // 3. mémoire après relance
  await app.close();app=await lancer();page=await app.firstWindow();page.on('pageerror',e=>errors.push(e.message));await page.getByRole('heading',{name:'Votre studio.',exact:true}).waitFor();
  assert.equal(await theme(page),'clair','Après relance avec le même profil, le thème doit rester clair.');await coche(page,'Clair');
+ assert.equal(await fondFenetre('#f3f1ec'),'#f3f1ec','Après relance en mode clair, la fenêtre doit s’ouvrir avec un fond clair.');
+ // 3 bis. au chargement, le mode clair est posé avant le premier affichage : la page n'a pas encore de <body>
+ await page.addInitScript(()=>{new MutationObserver(()=>{if(window.__themeAvantAffichage===undefined&&document.documentElement?.dataset.theme==='clair')window.__themeAvantAffichage=!document.body;}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});});
+ await page.reload();await page.getByRole('heading',{name:'Votre studio.',exact:true}).waitFor();
+ assert.equal(await page.evaluate(()=>window.__themeAvantAffichage),true,'Le mode clair doit être posé par theme-initial.js, avant le premier affichage de la page.');await coche(page,'Clair');
  await page.emulateMedia({colorScheme:'dark'});await page.waitForTimeout(200);assert.equal(await theme(page),'clair','En mode « Clair », le réglage du système ne doit rien changer.');
  // 4. système
  await page.emulateMedia({colorScheme:'light'});await radio(page,'Système').click();
@@ -72,6 +81,7 @@ const path=require('node:path');const fs=require('node:fs');const assert=require
  // 7. retour au sombre
  await radio(page,'Clair').click();assert.equal(await theme(page),'clair');await radio(page,'Sombre').click();
  assert.equal(await theme(page),null,'« Sombre » doit retirer data-theme.');assert.equal(await cle(page),null,'« Sombre » doit supprimer la clé profoto.theme.');
+ assert.equal(await fondFenetre('#111214'),'#111214','De retour en sombre, le fond de la fenêtre doit redevenir sombre.');
  // 8. lisibilité : sur chaque écran, aucun texte ne doit devenir moins lisible en clair qu'en sombre sous le seuil WCAG AA
  const sections=await page.locator('.main-navigation button').evaluateAll(b=>b.map(x=>x.getAttribute('aria-label')));
  // Sans transitions, pour ne jamais mesurer une couleur en cours de changement.
@@ -86,6 +96,6 @@ const path=require('node:path');const fs=require('node:fs');const assert=require
  await radio(page,'Sombre').click();
  // 9. erreurs
  assert.deepEqual(errors,[],'Aucune erreur de page ne doit survenir.');
- console.log('Theme UI passed: feuille à jour, défaut sombre, clair, mémoire, système, clavier, recherche rapide, retour au sombre, lisibilité.');
+ console.log('Theme UI passed: feuille à jour, défaut sombre, clair, mémoire, clair dès le premier affichage, système, clavier, recherche rapide, retour au sombre, lisibilité.');
  }finally{await app.close();fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});}
 })().catch(e=>{console.error(e);process.exit(1);});

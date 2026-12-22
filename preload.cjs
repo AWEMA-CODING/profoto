@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('studio',{
  openOnlineAccount:page=>ipcRenderer.invoke('open-online-account',page),
  shareClientMessage:(channel,subject,text)=>ipcRenderer.invoke('share-client-message',channel,subject,text),
  installUpdate:()=>ipcRenderer.invoke('install-update'),
+ theme:clair=>ipcRenderer.invoke('theme',clair===true),
  openExport:()=>ipcRenderer.invoke('open-export'),
  filePaths:files=>files.map(f=>webUtils.getPathForFile(f)),
 });
