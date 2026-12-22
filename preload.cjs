@@ -13,5 +13,6 @@ contextBridge.exposeInMainWorld('studio',{
  shareClientMessage:(channel,subject,text)=>ipcRenderer.invoke('share-client-message',channel,subject,text),
  installUpdate:()=>ipcRenderer.invoke('install-update'),
  openExport:()=>ipcRenderer.invoke('open-export'),
+ immersion:active=>ipcRenderer.invoke('intro-immersion',!!active),
  filePaths:files=>files.map(f=>webUtils.getPathForFile(f)),
 });

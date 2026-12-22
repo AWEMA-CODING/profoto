@@ -31,6 +31,9 @@ export function Intro(){
   if(!visible)return;
   sessionStorage.setItem(JOUEE,'1');
   let vivant=true,liberer=()=>{};
+  // Plein écran le temps de l'animation : la barre de titre disparaît, et ne revient qu'à la fin (ou dès que l'animation est passée).
+  const immersion=(active:boolean)=>{window.studio?.immersion?.(active)?.catch(()=>{});};
+  immersion(true);
   const avant=document.activeElement as HTMLElement|null;couche.current?.focus(); // le clavier va à la couche, pas à l'application cachée dessous ; il retrouve sa place à la fin
   import('./introScene').then(async({creerScene3d,urlAppareil,CENTRE})=>{
    if(!vivant)return;
@@ -56,7 +59,7 @@ export function Intro(){
   // Pendant l'animation, aucune touche n'atteint l'application : Échap passe, Tab alterne entre la couche et « Ne plus afficher ».
   const touche=(e:KeyboardEvent)=>{e.stopPropagation();if(e.key==='Tab'){e.preventDefault();const bouton=couche.current?.querySelector('button');(document.activeElement===bouton?couche.current:bouton)?.focus();}else if(e.key==='Escape'){e.preventDefault();passer();}};
   window.addEventListener('keydown',touche,true);
-  return()=>{vivant=false;window.removeEventListener('keydown',touche,true);chrono.current?.arreter();chrono.current=null;liberer();avant?.focus?.();};
+  return()=>{vivant=false;immersion(false);window.removeEventListener('keydown',touche,true);chrono.current?.arreter();chrono.current=null;liberer();avant?.focus?.();};
  },[visible]);
  if(!visible)return null;
  return <>
