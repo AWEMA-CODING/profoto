@@ -8,8 +8,8 @@ import {freiner,lancer,lancerFreiner,lineaire,type Piste} from './introChrono';
 // est sa silhouette épaissie, le dessin est posé sur la face avant, l'objectif est un cylindre qui dépasse.
 // Chargé à la demande par app/Intro.tsx, qui joue les pistes d'ici dans sa chronologie. Aucun accès réseau.
 export type Scene={pistes:Piste[];rendre:()=>void;liberer:()=>void};
-// Repères du dessin, en unités du SVG : taille, centre et rayon de l'objectif, rayon du diaphragme, tête du flash.
-const W=617.15,H=471.26,LX=374.5,LY=282,LR=170,IR=84,FX=372,FY=74;
+// Repères du dessin, en unités du SVG : taille, centre et rayon de l'objectif, rayon du verre, centre et taille de la fenêtre du flash.
+const W=640,H=480,LX=350,LY=288,LR=150,IR=84,FX=350,FY=92,FW=140,FH=36;
 // Centre de l'objectif en pourcentage de l'image : la version à plat tourne et zoome autour de ce point.
 export const CENTRE={x:LX/W*100,y:LY/H*100};
 // Adresse d'image du dessin (blob:, autorisée par la CSP). À révoquer par l'appelant avec URL.revokeObjectURL.
@@ -57,8 +57,8 @@ export async function creerScene3d(toile:HTMLCanvasElement):Promise<Scene>{
   const boitier=new THREE.Mesh(new THREE.ExtrudeGeometry(silhouette,{depth:PROFONDEUR/S,bevelEnabled:true,bevelThickness:7,bevelSize:5,bevelOffset:-5,bevelSegments:3,curveSegments:14}),coque);
   boitier.scale.set(S,-S,S);boitier.position.set(-LX*S,LY*S,AVANT-PROFONDEUR-7*S);appareil.add(boitier);
   poser(new THREE.PlaneGeometry(W*S,H*S),peau,(W/2-LX)*S,(LY-H/2)*S,AVANT+.004);
-  poser(new THREE.PlaneGeometry(200*S,46*S),lampe,(FX-LX)*S,(LY-FY)*S,AVANT+.008);
-  poser(new THREE.PlaneGeometry(1.5,1),mat(0x08090a,.2,.4),-.35,-.1,AVANT-PROFONDEUR-14*S-.004).rotation.y=Math.PI; // écran au dos, juste derrière le boîtier (biseau compris)
+  poser(new THREE.PlaneGeometry(FW*S,FH*S),lampe,(FX-LX)*S,(LY-FY)*S,AVANT+.008);
+  poser(new THREE.PlaneGeometry(1.5,1),mat(0x08090a,.2,.4),(W/2-LX)*S,(LY-H/2-36)*S,AVANT-PROFONDEUR-14*S-.004).rotation.y=Math.PI; // écran au dos, juste derrière le boîtier (biseau compris)
 
   // Objectif : fût, bague dorée, dessin sur la face avant, puis un tunnel d'anneaux qui défilent pendant la plongée.
   coucher(poser(new THREE.CylinderGeometry(R,R*1.02,FUT*.45,72,1,true),fut,0,0,AVANT+FUT*.225));
