@@ -17,8 +17,8 @@ const path=require('node:path');const fs=require('node:fs');const assert=require
    let fond=[255,255,255];for(let i=couches.length-1;i>=0;i--)fond=sur(couches[i],fond);const s=getComputedStyle(el),c=lire(s.color),a=lum(sur(c,fond)),b=lum(fond),px=parseFloat(s.fontSize);
    textes.push({cle:el.tagName.toLowerCase()+'.'+el.className+'|'+t.slice(0,30),texte:t.slice(0,30),ratio:+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2),seuil:px>=24||px>=18.66&&+s.fontWeight>=700?3:4.5});}
   return textes;};
- // 0. la feuille claire fabriquée doit être à jour
- require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/theme-clair.cjs'),'--verifier'],{stdio:'inherit'});
+ // 0. la feuille claire fabriquée doit être à jour ; sinon l'échec dit quoi lancer
+ assert.equal(require('node:child_process').spawnSync(process.execPath,[path.join(root,'scripts/theme-clair.cjs'),'--verifier'],{stdio:'ignore'}).status,0,'app/theme-clair.css n’est plus à jour : une couleur a changé dans une feuille de app/. Lancez « node scripts/theme-clair.cjs », puis « npx vite build », et relancez ce test.');
  const errors=[];let app=await lancer();
  try{
  let page=await app.firstWindow();page.on('pageerror',e=>errors.push(e.message));await page.getByRole('heading',{name:'Votre studio.',exact:true}).waitFor();
