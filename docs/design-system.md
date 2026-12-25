@@ -17,7 +17,7 @@
 L’accent signale l’action principale, la sélection et l’étape courante, sans colorer de grands panneaux décoratifs. Fonds des outils légèrement bleutés pour distinguer planche et propriétés.
 
 ## Mode clair
-Le sombre reste le mode par défaut. Le mode clair se choisit dans le rail (Sombre / Clair / Système) ou dans la palette Ctrl K ; il est mémorisé. La galerie client a son propre bouton. Les zones où l’on regarde une photo (visionneuses, plan de travail de la retouche) et les emplacements de logo restent sombres dans les deux modes.
+Le sombre reste le mode par défaut. Le mode clair se choisit dans le rail (Sombre / Clair / Système) ou dans la palette Ctrl K ; il est mémorisé. La galerie client a son propre bouton. Les zones où l’on regarde une photo (visionneuses, plan de travail de la retouche) suivent le mode choisi ; seuls les emplacements de logo restent sombres dans les deux modes, pour que les logos clairs restent lisibles.
 
 | Usage | Valeur claire |
 |---|---|

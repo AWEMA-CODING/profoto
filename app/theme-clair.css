@@ -1,7 +1,7 @@
 /* Mode clair. Fichier fabriqué par scripts/theme-clair.cjs à partir des feuilles sombres : ne pas le modifier à la main.
    Corriger dans theme-clair-retouches.css ou dans le script, puis relancer : node scripts/theme-clair.cjs */
 :root[data-theme=clair]{color-scheme:light}
-@scope (:root[data-theme=clair]) to (.photo-viewer,.contact-viewer,.compare-images,.rt-stage,.editor-stage,.logo-slot){
+@scope (:root[data-theme=clair]) to (.logo-slot){
 /* style.css */
 :scope{color:#141410;background:#faf8f3;--bg:#f3f1ec;--panel:#fbfaf7;--line:#d9d5cc;--muted:#5c5e63;--paper:#17181a}
 :scope button:focus-visible,:scope input:focus-visible,:scope summary:focus-visible,:scope select:focus-visible{outline:2px solid #a28256}
@@ -556,5 +556,5 @@
 :scope .pb-layout button:focus-visible{outline:3px solid #aac8a3}
 :scope .pb-face-zones{border:1px solid #aec6a8}
 }
-/* Les zones photo gardent les couleurs sombres de la charte. */
-:where(:root[data-theme=clair]) :where(.photo-viewer,.contact-viewer,.compare-images,.rt-stage,.editor-stage,.logo-slot){--bg:#111214;--panel:#191b1e;--surface-raised:#24262a;--line:#34363b;--paper:#f3f1ec;--muted:#a5a6aa;color:#f3f1ec;color-scheme:dark}
+/* Les cases de logo gardent les couleurs sombres de la charte. */
+:where(:root[data-theme=clair]) :where(.logo-slot){--bg:#111214;--panel:#191b1e;--surface-raised:#24262a;--line:#34363b;--paper:#f3f1ec;--muted:#a5a6aa;color:#f3f1ec;color-scheme:dark}

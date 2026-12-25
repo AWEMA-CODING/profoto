@@ -7,9 +7,9 @@ const app=path.resolve(__dirname,'../app'),sortie=path.join(app,'theme-clair.css
 // Ordre de chargement : les trois feuilles de main.tsx, puis les autres.
 const premieres=['style.css','cinematic.css','experience.css'];
 const sources=[...premieres,...fs.readdirSync(app).filter(f=>f.endsWith('.css')&&!premieres.includes(f)&&!f.startsWith('theme-clair')).sort()];
-// Zones où l'on regarde une photo : elles restent sombres dans les deux modes.
+// Zones qui restent sombres dans les deux modes : seulement les cases de logo (les zones photo suivent le mode choisi).
 // Les emplacements de logo aussi : un logo blanc doit rester visible sur son fond sombre.
-const ZONES=['.photo-viewer','.contact-viewer','.compare-images','.rt-stage','.editor-stage','.logo-slot'];
+const ZONES=['.logo-slot']; // les zones photo suivent aussi le mode clair ; seules les cases de logo restent sombres (contraste des logos clairs)
 // Valeurs claires des variables de la charte (docs/design-system.md).
 const VARIABLES={'--bg':'#f3f1ec','--panel':'#fbfaf7','--surface-raised':'#ffffff','--line':'#d9d5cc','--paper':'#17181a','--muted':'#5c5e63'};
 // Correspondances exactes de la charte, par rôle.
@@ -90,7 +90,7 @@ const zones=ZONES.join(',');
 let css='/* Mode clair. Fichier fabriqué par scripts/theme-clair.cjs à partir des feuilles sombres : ne pas le modifier à la main.\n   Corriger dans theme-clair-retouches.css ou dans le script, puis relancer : node scripts/theme-clair.cjs */\n';
 css+=':root[data-theme=clair]{color-scheme:light}\n@scope (:root[data-theme=clair]) to ('+zones+'){\n';
 for(const{f,noeuds}of feuilles){const t=rendre(noeuds);if(t)css+='/* '+f+' */\n'+t;}
-css+='}\n/* Les zones photo gardent les couleurs sombres de la charte. */\n';
+css+='}\n/* Les cases de logo gardent les couleurs sombres de la charte. */\n';
 css+=':where(:root[data-theme=clair]) :where('+zones+'){'+Object.keys(VARIABLES).map(v=>v+':'+sombres[v]).join(';')+';color:'+sombres['--paper']+';color-scheme:dark}\n';
 
 if(process.argv.includes('--verifier')){const actuel=fs.existsSync(sortie)?fs.readFileSync(sortie,'utf8').replace(/\r\n/g,'\n'):'';

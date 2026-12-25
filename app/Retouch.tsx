@@ -57,11 +57,11 @@ function ToneCurveGraph({recipe}:{recipe:Recipe}){
  const pts=curvePoints(recipe),line=pts.map(([x,y])=>`${(x*100).toFixed(1)},${((1-y)*100).toFixed(1)}`).join(' ');
  const anchors:[number,number][]=[[.25,.25+Math.max(-100,Math.min(100,recipe.curveShadows||0))/100*.12],[.5,.5+Math.max(-100,Math.min(100,recipe.curveMidtones||0))/100*.12],[.75,.75+Math.max(-100,Math.min(100,recipe.curveHighlights||0))/100*.12]];
  const label=`Courbe de tons : ombres ${Math.round(recipe.curveShadows||0)}, tons moyens ${Math.round(recipe.curveMidtones||0)}, hautes lumières ${Math.round(recipe.curveHighlights||0)}`;
- return <svg viewBox="0 0 100 100" role="img" aria-label={label} style={{display:'block',width:'100%',height:110,margin:'2px 0 8px',background:'#1a1a19',border:'1px solid var(--line)',borderRadius:6}}>
+ return <svg viewBox="0 0 100 100" role="img" aria-label={label} style={{display:'block',width:'100%',height:110,margin:'2px 0 8px',background:'var(--bg)',border:'1px solid var(--line)',borderRadius:6}}>
   {[25,50,75].map(v=><g key={v} stroke="var(--line)" strokeWidth=".4"><line x1={v} y1="0" x2={v} y2="100"/><line x1="0" y1={v} x2="100" y2={v}/></g>)}
   <line x1="0" y1="100" x2="100" y2="0" stroke="var(--muted)" strokeWidth=".6" strokeDasharray="2.5 2.5"/>
   <polyline points={line} fill="none" stroke="var(--yellow)" strokeWidth="1.8" strokeLinejoin="round"/>
-  {anchors.map(([x,y],i)=><circle key={i} cx={x*100} cy={(1-y)*100} r="2.6" fill="var(--paper)" stroke="#181818" strokeWidth=".8"/>)}
+  {anchors.map(([x,y],i)=><circle key={i} cx={x*100} cy={(1-y)*100} r="2.6" fill="var(--paper)" stroke="var(--bg)" strokeWidth=".8"/>)}
  </svg>;
 }
 
