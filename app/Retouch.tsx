@@ -8,7 +8,7 @@ import './retouch.css';
 type Crop={x:number;y:number;w:number;h:number};
 type ZoneName='face'|'skin'|'rest';type ZoneKey='exposure'|'contrast'|'highlights'|'shadows'|'temperature'|'tint'|'saturation'|'clarity'|'smooth';
 type Zones=Partial<Record<ZoneName,Partial<Record<ZoneKey,number>>>>;
-export type Recipe={exposure:number;contrast:number;highlights:number;shadows:number;whites:number;blacks:number;temperature:number;tint:number;vibrance:number;saturation:number;clarity:number;sharpness:number;noise:number;faceLight:number;skinSmooth:number;angle:number;crop:Crop|null;ratio:string;zones?:Zones};
+export type Recipe={exposure:number;contrast:number;highlights:number;shadows:number;whites:number;blacks:number;curveShadows:number;curveMidtones:number;curveHighlights:number;temperature:number;tint:number;vibrance:number;saturation:number;clarity:number;sharpness:number;noise:number;faceLight:number;skinSmooth:number;angle:number;crop:Crop|null;ratio:string;zones?:Zones};
 type Photo={id:string;name:string;path:string;width:number;height:number;recipe:Recipe;version:number;edited:boolean;autoIntensity?:number|null;autoBase?:Record<string,number>|null};
 type Preset={id:string;name:string;groups:string[];recipe:Recipe};
 type Job={kind:string;status:string;done:number;total:number;errors:string[];output?:string};
@@ -19,7 +19,7 @@ type Slider={key:keyof Recipe;label:string;min:number;max:number;step?:number;un
 const api=window.studio;
 const call=(method:string,params:object={})=>api.request('retouch_'+method,params);
 const SECTIONS:{group:Group;title:string;sliders:Slider[]}[]=[
- {group:'light',title:'Lumière',sliders:[{key:'exposure',label:'Exposition',min:-3,max:3,step:.05,unit:' IL'},{key:'contrast',label:'Contraste',min:-100,max:100},{key:'highlights',label:'Hautes lumières',min:-100,max:100},{key:'shadows',label:'Ombres',min:-100,max:100},{key:'whites',label:'Blancs',min:-100,max:100},{key:'blacks',label:'Noirs',min:-100,max:100}]},
+ {group:'light',title:'Lumière',sliders:[{key:'exposure',label:'Exposition',min:-3,max:3,step:.05,unit:' IL'},{key:'contrast',label:'Contraste',min:-100,max:100},{key:'highlights',label:'Hautes lumières',min:-100,max:100},{key:'shadows',label:'Ombres',min:-100,max:100},{key:'whites',label:'Blancs',min:-100,max:100},{key:'blacks',label:'Noirs',min:-100,max:100},{key:'curveShadows',label:'Courbe — ombres',min:-100,max:100},{key:'curveMidtones',label:'Courbe — tons moyens',min:-100,max:100},{key:'curveHighlights',label:'Courbe — hautes lumières',min:-100,max:100}]},
  {group:'color',title:'Couleur',sliders:[{key:'temperature',label:'Température',min:-100,max:100},{key:'tint',label:'Teinte',min:-100,max:100},{key:'vibrance',label:'Vibrance',min:-100,max:100},{key:'saturation',label:'Saturation',min:-100,max:100}]},
  {group:'portrait',title:'Portrait',sliders:[{key:'faceLight',label:'Éclairer les visages',min:0,max:100},{key:'skinSmooth',label:'Lisser la peau',min:0,max:100}]},
  {group:'detail',title:'Détails',sliders:[{key:'clarity',label:'Clarté',min:-100,max:100},{key:'sharpness',label:'Netteté',min:0,max:100},{key:'noise',label:'Réduction du bruit',min:0,max:100}]},
@@ -33,12 +33,37 @@ const ZONES:[ZoneName,string,string][]=[['face','Visage','Peau du visage seuleme
 const ZONE_SLIDERS:{key:ZoneKey;label:string;min:number;max:number;step?:number;unit?:string}[]=[{key:'exposure',label:'Exposition',min:-2,max:2,step:.05,unit:' IL'},{key:'contrast',label:'Contraste',min:-100,max:100},{key:'highlights',label:'Hautes lumières',min:-100,max:100},{key:'shadows',label:'Ombres',min:-100,max:100},{key:'temperature',label:'Température',min:-100,max:100},{key:'tint',label:'Teinte',min:-100,max:100},{key:'saturation',label:'Saturation',min:-100,max:100},{key:'clarity',label:'Clarté',min:-100,max:100},{key:'smooth',label:'Lisser',min:0,max:100}];
 /** Zones sans valeurs nulles, comme le moteur les enregistre (sinon l'écho de l'enregistrement ne serait pas reconnu). */
 const cleanZones=(z?:Zones):Zones|undefined=>{if(!z)return undefined;const out:Zones={};for(const [name,values] of Object.entries(z) as [ZoneName,Partial<Record<ZoneKey,number>>][]){const kept=Object.fromEntries(Object.entries(values||{}).filter(([,v])=>v));if(Object.keys(kept).length)out[name]=kept;}return Object.keys(out).length?out:undefined;};
-const normal=(r:Recipe):Recipe=>{const {zones,...rest}=r;const z=cleanZones(zones);return z?{...rest,zones:z}:rest as Recipe;};
+const normal=(r:Recipe):Recipe=>{const {zones,...rest}=r;const base={...rest,curveShadows:rest.curveShadows??0,curveMidtones:rest.curveMidtones??0,curveHighlights:rest.curveHighlights??0};const z=cleanZones(zones);return z?{...base,zones:z}:base as Recipe;};
 /** JSON à clés triées : deux recettes égales donnent le même texte quel que soit l'ordre des clés. */
 const canon=(v:unknown):string=>v&&typeof v==='object'&&!Array.isArray(v)?'{'+Object.keys(v as object).sort().map(k=>JSON.stringify(k)+':'+canon((v as any)[k])).join(',')+'}':JSON.stringify(v);
 const RATIOS:[string,string,number|null][]=[['original','Original',null],['free','Libre',null],['1:1','Carré',1],['4:5','4:5',4/5],['3:2','3:2',3/2],['2:3','2:3',2/3],['16:9','16:9',16/9],['9:16','9:16',9/16]];
 const clean=(e:unknown)=>String(e).replace(/^Error: /,'');
 const format=(s:Slider,v:number)=>s.key==='exposure'?(v>0?'+':'')+v.toFixed(2)+s.unit:(v>0&&s.min<0?'+':'')+Math.round(v);
+
+// Aperçu graphique de la courbe de tons : même interpolation monotone que le moteur
+// (engine/retouch.py, tone_curve_lut), pour que le dessin soit exactement le rendu.
+const curvePoints=(r:Recipe):[number,number][]=>{
+ const xs=[0,.25,.5,.75,1],off=[r.curveShadows,r.curveMidtones,r.curveHighlights].map(v=>Math.max(-100,Math.min(100,v||0))/100*.12);
+ const ys=[0,.25+off[0],.5+off[1],.75+off[2],1],h=xs.slice(1).map((x,i)=>x-xs[i]),delta=h.map((v,i)=>(ys[i+1]-ys[i])/v);
+ const slopes=[delta[0],0,0,0,delta[3]];
+ for(let i=1;i<4;i++){if(delta[i-1]*delta[i]<=0)slopes[i]=0;else{const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];slopes[i]=(w1+w2)/(w1/delta[i-1]+w2/delta[i]);}}
+ const pts:[number,number][]=[];
+ for(let n=0;n<=64;n++){const x=n/64,seg=Math.min(3,Math.floor(x*4)),t=(x-xs[seg])/h[seg],t2=t*t,t3=t2*t;
+  const y=(2*t3-3*t2+1)*ys[seg]+(t3-2*t2+t)*h[seg]*slopes[seg]+(-2*t3+3*t2)*ys[seg+1]+(t3-t2)*h[seg]*slopes[seg+1];
+  pts.push([x,Math.max(0,Math.min(1,y))]);}
+ return pts;
+};
+function ToneCurveGraph({recipe}:{recipe:Recipe}){
+ const pts=curvePoints(recipe),line=pts.map(([x,y])=>`${(x*100).toFixed(1)},${((1-y)*100).toFixed(1)}`).join(' ');
+ const anchors:[number,number][]=[[.25,.25+Math.max(-100,Math.min(100,recipe.curveShadows||0))/100*.12],[.5,.5+Math.max(-100,Math.min(100,recipe.curveMidtones||0))/100*.12],[.75,.75+Math.max(-100,Math.min(100,recipe.curveHighlights||0))/100*.12]];
+ const label=`Courbe de tons : ombres ${Math.round(recipe.curveShadows||0)}, tons moyens ${Math.round(recipe.curveMidtones||0)}, hautes lumières ${Math.round(recipe.curveHighlights||0)}`;
+ return <svg viewBox="0 0 100 100" role="img" aria-label={label} style={{display:'block',width:'100%',height:110,margin:'2px 0 8px',background:'#1a1a19',border:'1px solid var(--line)',borderRadius:6}}>
+  {[25,50,75].map(v=><g key={v} stroke="var(--line)" strokeWidth=".4"><line x1={v} y1="0" x2={v} y2="100"/><line x1="0" y1={v} x2="100" y2={v}/></g>)}
+  <line x1="0" y1="100" x2="100" y2="0" stroke="var(--muted)" strokeWidth=".6" strokeDasharray="2.5 2.5"/>
+  <polyline points={line} fill="none" stroke="var(--yellow)" strokeWidth="1.8" strokeLinejoin="round"/>
+  {anchors.map(([x,y],i)=><circle key={i} cx={x*100} cy={(1-y)*100} r="2.6" fill="var(--paper)" stroke="#181818" strokeWidth=".8"/>)}
+ </svg>;
+}
 
 /** Largest centred frame of the wanted ratio inside the (straightened) photo, in normalised coordinates. */
 export function ratioFrame(ratio:number,imageAspect:number):Crop{
@@ -158,14 +183,14 @@ function ExportDialog({all,selected,perform,onClose}:{all:number;selected:string
 // Intensité de l'automatique : même calcul que le moteur (apply_intensity), pour un aperçu immédiat pendant le glissement.
 const shiftAuto=(recipe:Recipe,base:Record<string,number>,from:number,to:number):Recipe=>{const share=(k:string,pct:number)=>{const v=(base[k]||0)*pct/100;return k==='exposure'?Math.round(v*100)/100:Math.round(v);};const out:any={...recipe};for(const k of Object.keys(base))if(base[k])out[k]=Math.round(((out[k]||0)-share(k,from)+share(k,to))*100)/100;return out;};
 function Editor({photo,disabled,zonesAvailable,pro,onSaved,onError}:{photo:Photo;disabled:boolean;zonesAvailable:boolean;pro:boolean;onSaved:()=>void;onError:(m:string)=>void}){
- const [draft,setDraft]=useState<Recipe>(photo.recipe),[src,setSrc]=useState(''),[before,setBefore]=useState(''),[showBefore,setShowBefore]=useState(false),[faces,setFaces]=useState<number|null>(null),[loading,setLoading]=useState(false),[cropMode,setCropMode]=useState(false),[frame,setFrame]=useState<{src:string;w:number;h:number}|null>(null);
+ const [draft,setDraft]=useState<Recipe>(normal(photo.recipe)),[src,setSrc]=useState(''),[before,setBefore]=useState(''),[showBefore,setShowBefore]=useState(false),[faces,setFaces]=useState<number|null>(null),[loading,setLoading]=useState(false),[cropMode,setCropMode]=useState(false),[frame,setFrame]=useState<{src:string;w:number;h:number}|null>(null);
  const [amount,setAmount]=useState(photo.autoIntensity??100);const applied=useRef(photo.autoIntensity??100),amountTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(amountTimer.current)clearTimeout(amountTimer.current);},[]);
  useEffect(()=>{if(amountTimer.current||saving.current)return;setAmount(photo.autoIntensity??100);applied.current=photo.autoIntensity??100;},[photo.version]);
  const [zone,setZone]=useState<ZoneName>('face'),[showZone,setShowZone]=useState(false);const showRef=useRef<ZoneName|null>(null);
  const inflight=useRef(false),queued=useRef<{recipe:Recipe;live:boolean}|null>(null),latest=useRef(draft),sent=useRef(canon(normal(photo.recipe))),saving=useRef(0),mounted=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),area=useRef<HTMLDivElement>(null),drag=useRef<{mode:'move'|'size';x:number;y:number;crop:Crop}|null>(null);
  // Une recette changée ailleurs (auto, lot, préréglage) remplace le brouillon ; l'écho de nos propres enregistrements est ignoré.
- useEffect(()=>{const incoming=canon(normal(photo.recipe));if(mounted.current&&incoming===sent.current)return;mounted.current=true;if(timer.current){clearTimeout(timer.current);timer.current=null;}sent.current=incoming;setDraft(photo.recipe);latest.current=photo.recipe;request(photo.recipe,false);},[photo.version]);
+ useEffect(()=>{const incoming=canon(normal(photo.recipe));if(mounted.current&&incoming===sent.current)return;mounted.current=true;if(timer.current){clearTimeout(timer.current);timer.current=null;}sent.current=incoming;setDraft(normal(photo.recipe));latest.current=normal(photo.recipe);request(normal(photo.recipe),false);},[photo.version]);
  useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current);},[]);
  useEffect(()=>{call('preview',{id:photo.id,before:true}).then(r=>setBefore(r.src)).catch(()=>{});},[photo.id]);
  const request=(recipe:Recipe,live:boolean)=>{
@@ -198,7 +223,7 @@ function Editor({photo,disabled,zonesAvailable,pro,onSaved,onError}:{photo:Photo
   if(d.mode==='move'){c.x=Math.max(0,Math.min(1-c.w,c.x+dx));c.y=Math.max(0,Math.min(1-c.h,c.y+dy));}
   else{const ratio=RATIOS.find(x=>x[0]===draft.ratio)?.[2];let w=Math.max(.08,Math.min(1-c.x,c.w+dx)),h=ratio?w*aspect/ratio:Math.max(.08,Math.min(1-c.y,c.h+dy));if(c.y+h>1){h=1-c.y;if(ratio)w=h*ratio/aspect;}c.w=w;c.h=h;}
   const next={...latest.current,crop:c,ratio:draft.ratio==='original'?'free':draft.ratio};latest.current=next;setDraft(next);};
- const closeCrop=(apply:boolean)=>{setCropMode(false);setFrame(null);if(apply)save();else{latest.current=photo.recipe;setDraft(photo.recipe);request(photo.recipe,false);}};
+ const closeCrop=(apply:boolean)=>{setCropMode(false);setFrame(null);if(apply)save();else{latest.current=normal(photo.recipe);setDraft(normal(photo.recipe));request(normal(photo.recipe),false);}};
 
  const shown=showBefore&&before?before:src;
  return <section className="rt-editor" aria-label={'Retouche de '+photo.name}>
@@ -218,6 +243,7 @@ function Editor({photo,disabled,zonesAvailable,pro,onSaved,onError}:{photo:Photo
     {SECTIONS.map(section=><details key={section.group} open={section.group!=='detail'||!!(draft.clarity||draft.sharpness||draft.noise)} className="rt-section"><summary>{section.title}{section.group==='portrait'&&!pro&&<small className="rt-pro" title={PRO_TITLE}>PRO</small>}{section.group==='portrait'&&pro&&faces!==null&&<small><ScanFace size={12}/>{faces?`${faces} visage${faces>1?'s':''}`:'aucun visage'}</small>}</summary>
      {section.sliders.map(s=>{const v=draft[s.key] as number;return <div className="rt-slider" key={s.key}><label htmlFor={'rt-'+s.key} onDoubleClick={()=>save({[s.key]:0} as Partial<Recipe>)} title="Double-clic pour remettre à zéro">{s.label}<output className={v?'changed':''}>{format(s,v)}</output></label>
       <input id={'rt-'+s.key} type="range" min={s.min} max={s.max} step={s.step||1} value={v} disabled={disabled||(section.group==='portrait'&&(faces===0||!pro))} style={{'--fill':((v-s.min)/(s.max-s.min)*100)+'%','--zero':((0-s.min)/(s.max-s.min)*100)+'%'} as React.CSSProperties} onChange={e=>update({[s.key]:Number(e.target.value)} as Partial<Recipe>)} onPointerUp={()=>save()} onKeyUp={e=>{if(e.key.startsWith('Arrow')||e.key==='Home'||e.key==='End'||e.key.startsWith('Page'))save();}}/></div>;})}
+     {section.group==='light'&&<ToneCurveGraph recipe={draft}/>}
     </details>)}
     <details className="rt-section rt-zones" open={!!cleanZones(draft.zones)} onToggle={e=>{if(!(e.target as HTMLDetailsElement).open&&showZone)toggleShow(false);}}><summary>Visage, peau et reste<small className="rt-pro" title="Offre payante">PRO</small></summary>
      {!zonesAvailable?<p className="rt-locked"><Lock size={13}/>{pro?'Le module de découpe des portraits n’est pas installé. Il fait partie de l’offre payante.':'Régler séparément le visage, la peau et le reste fait partie de Profoto Pro (abonnement).'}</p>:<>

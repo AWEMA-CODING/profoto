@@ -24,13 +24,15 @@ Image.MAX_IMAGE_PIXELS = 120_000_000
 FIELDS = {
     'exposure': (-3.0, 3.0), 'contrast': (-100, 100), 'highlights': (-100, 100), 'shadows': (-100, 100),
     'whites': (-100, 100), 'blacks': (-100, 100),
+    'curveShadows': (-100, 100), 'curveMidtones': (-100, 100), 'curveHighlights': (-100, 100),
     'temperature': (-100, 100), 'tint': (-100, 100), 'vibrance': (-100, 100), 'saturation': (-100, 100),
     'clarity': (-100, 100), 'sharpness': (0, 100), 'noise': (0, 100),
     'faceLight': (0, 100), 'skinSmooth': (0, 100),
     'angle': (-45.0, 45.0),
 }
 GROUPS = {
-    'light': ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks'],
+    'light': ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks',
+              'curveShadows', 'curveMidtones', 'curveHighlights'],
     'color': ['temperature', 'tint', 'vibrance', 'saturation'],
     'detail': ['clarity', 'sharpness', 'noise'],
     'portrait': ['faceLight', 'skinSmooth'],
@@ -325,6 +327,48 @@ def apply_luma(rgb, y_old, y_new):
     return rgb
 
 
+CURVE_KEYS = ('curveShadows', 'curveMidtones', 'curveHighlights')
+CURVE_X = np.array([0.0, .25, .5, .75, 1.0])
+# ±100 déplace un point de ±0,12 : c'est le maximum qui garde les 5 points toujours
+# croissants (au-delà de 0,125, deux points voisins en extrêmes opposés se croiseraient),
+# et à l'ancre des ombres l'effet égale celui du curseur Ombres à +100.
+CURVE_MAX = .12
+
+
+def tone_curve_lut(recipe):
+    """Table de la courbe de tons (3 points) : interpolation cubique monotone (Fritsch–Carlson).
+
+    Les extrémités restent fixes (noir pur et blanc pur inchangés) et la courbe ne
+    redescend jamais, même avec des réglages extrêmes opposés : deux luminosités
+    voisines ne peuvent pas s'inverser. Recette à zéro = table identité exacte.
+    """
+    def offset(key):  # borné ici aussi : une recette ancienne ou abîmée ne casse jamais la courbe
+        try:
+            value = float(recipe.get(key) or 0)
+        except (TypeError, ValueError):
+            value = 0.0
+        return max(-100.0, min(100.0, value)) / 100 * CURVE_MAX if math.isfinite(value) else 0.0
+    offsets = [offset(k) for k in CURVE_KEYS]
+    ys = np.array([0.0, .25 + offsets[0], .5 + offsets[1], .75 + offsets[2], 1.0])
+    h = np.diff(CURVE_X)
+    delta = np.diff(ys) / h
+    slopes = np.zeros(5)
+    slopes[0], slopes[-1] = delta[0], delta[-1]
+    for i in range(1, 4):
+        if delta[i - 1] * delta[i] <= 0:
+            slopes[i] = 0.0
+        else:  # moyenne harmonique pondérée : garantit la monotonie du segment
+            w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+            slopes[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i])
+    axis = np.linspace(0, 1, 1025)
+    seg = np.minimum((axis * 4).astype(int), 3)
+    t = (axis - CURVE_X[seg]) / h[seg]
+    t2, t3 = t * t, t * t * t
+    lut = ((2 * t3 - 3 * t2 + 1) * ys[seg] + (t3 - 2 * t2 + t) * h[seg] * slopes[seg]
+           + (-2 * t3 + 3 * t2) * ys[seg + 1] + (t3 - t2) * h[seg] * slopes[seg + 1])
+    return np.clip(lut, 0, 1).astype(np.float32)
+
+
 def fast_pow(a, b):
     """a ** b for positive arrays, through exp/log (OpenCV, vectorised)."""
     out = cv2.log(np.maximum(a, 1e-6).astype(np.float32))
@@ -454,6 +498,15 @@ def render(rgb, recipe, faces=None, source_edge=None, geometry_too=True, alpha=N
             y2 = y2 + cla * .9 * detail * (4 * y2 * (1 - y2))
         y2 = np.clip(y2, 0, 1).astype(np.float32)
         out = apply_luma(out, y, y2)
+        np.clip(out, 0, 1, out=out)
+
+    # 2b. Courbe de tons (3 points) sur la luminance, teinte gardée. Même table
+    # pour l'aperçu et l'export, quelle que soit la taille de l'image.
+    if any(recipe.get(k) for k in CURVE_KEYS):
+        lut = tone_curve_lut(recipe)
+        y = np.clip(out @ LUMA, 0, 1)
+        idx = np.rint(y * 1024).astype(np.uint16)
+        out = apply_luma(out, y, lut[idx])
         np.clip(out, 0, 1, out=out)
 
     # 3. Colour: saturation and skin-aware vibrance.

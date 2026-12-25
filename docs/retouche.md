@@ -4,7 +4,7 @@ Ajoutée le 14/12/2026. Écran **Retouche** dans la navigation (et sur l'accueil
 
 ## Ce que fait le photographe
 
-- **Individuelle** : curseurs Lumière (exposition, contraste, hautes lumières, ombres, blancs, noirs), Couleur (température, teinte, vibrance, saturation), Portrait (éclairer les visages, lisser la peau), Détails (clarté, netteté, réduction du bruit), Cadrage (redresser ±15°, formats, recadrage en déplaçant le cadre). Bouton Avant, ou touche `\`, pour voir l'original. Double-clic sur un nom de réglage pour le remettre à zéro.
+- **Individuelle** : curseurs Lumière (exposition, contraste, hautes lumières, ombres, blancs, noirs, courbe de tons en 3 points : ombres, tons moyens, hautes lumières, avec le graphique de la courbe sous les curseurs — extrémités fixes, courbe toujours croissante, zéro = aucun changement, ±100 déplace un point de ±0,12, soit à l'ancre des ombres l'effet du curseur Ombres à +100), Couleur (température, teinte, vibrance, saturation), Portrait (éclairer les visages, lisser la peau), Détails (clarté, netteté, réduction du bruit), Cadrage (redresser ±15°, formats, recadrage en déplaçant le cadre). Bouton Avant, ou touche `\`, pour voir l'original. Double-clic sur un nom de réglage pour le remettre à zéro.
 - **Par lot** : sélection multiple (Ctrl/Maj + clic, Ctrl+A), copier-coller de réglages par groupes, préréglages enregistrés, retour à l'original, export de la sélection ou de toute la liste.
 - **Intelligente** :
   - Retouche automatique : exposition, balance des blancs, ombres et hautes lumières, contraste. Un visage qui reste sombre est éclairé localement, sans délaver la peau ni lever les noirs.
@@ -85,5 +85,5 @@ Ces fichiers ne sont pas suivis par git, comme `engine/models/` et `runtime/`. I
 ## Pistes suivantes
 
 - Paralléliser l'export sur plusieurs cœurs.
-- Ajouter une courbe de tons et un réglage TSL par couleur.
+- Ajouter un réglage TSL par couleur.
 - Accepter les fichiers RAW (pour l'instant : JPEG et PNG seulement).
