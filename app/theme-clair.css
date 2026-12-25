@@ -468,6 +468,13 @@
 :scope .guided-gallery .guide-quote strong{color:#75541e}
 :scope .guided-gallery .guide-fixed-link{border:1px solid #17181a1c;background:#17181a03}
 :scope .guided-gallery .guide-fixed-link code{background:#17181a0b}
+/* intro.css */
+:scope .intro{background:radial-gradient(circle at 50% 46%,#fcfbf6 0%,var(--bg,#f3f1ec) 62%)}
+:scope .intro-marque{color:var(--paper,#17181a)}
+:scope .intro-marque small{color:var(--yellow,#7a5a2e)}
+:scope .intro-actions{color:var(--muted,#5c5e63)}
+:scope .intro-actions button{color:var(--paper,#17181a);border:1px solid var(--line,#d9d5cc)}
+:scope .intro-actions button:hover,:scope .intro-actions button:focus-visible{border-color:var(--yellow,#a28256);color:var(--yellow,#7a5a2e)}
 /* online.css */
 :scope .online-card{border:1px solid #cac7bf;background:#fbfaf7}
 :scope .online-panel{border:1px solid #c2bfb7;background:#f8f7f2}

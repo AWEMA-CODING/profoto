@@ -70,7 +70,7 @@ const path=require('node:path');const fs=require('node:fs');const assert=require
  await saisie.fill('zzz');await palette.getByText('Aucune commande correspondante.').waitFor();assert.equal(await apparence.count(),0,'Une recherche sans rapport ne doit pas proposer la ligne Apparence.');
  await saisie.fill('som');await apparence.waitFor();
  await saisie.fill('omb');await apparence.waitFor({state:'detached'});
- await saisie.fill('');const nombre=await lignes.count();assert.equal(nombre,sectionsAttendues+1,'Sans recherche : toutes les sections puis la ligne Apparence.');
+ await saisie.fill('');const nombre=await lignes.count();assert.equal(nombre,sectionsAttendues+2,'Sans recherche : toutes les sections, puis les lignes Animation d’ouverture et Apparence.');
  for(let i=1;i<nombre;i++)await page.keyboard.press('ArrowDown');
  assert.ok((await apparence.getAttribute('class')).includes('current'),'Les flèches doivent atteindre la ligne Apparence, en dernier.');
  await page.keyboard.press('Enter');await coche(page,'Clair');assert.ok(await palette.evaluate(d=>d.open),'La palette doit rester ouverte après un changement d\'apparence.');
