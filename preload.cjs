@@ -14,5 +14,6 @@ contextBridge.exposeInMainWorld('studio',{
  installUpdate:()=>ipcRenderer.invoke('install-update'),
  theme:clair=>ipcRenderer.invoke('theme',clair===true),
  openExport:()=>ipcRenderer.invoke('open-export'),
+ immersion:active=>ipcRenderer.invoke('intro-immersion',!!active),
  filePaths:files=>files.map(f=>webUtils.getPathForFile(f)),
 });

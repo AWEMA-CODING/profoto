@@ -1,0 +1,9 @@
+Dessin de l'appareil photo de l'animation d'ouverture
+(app/intro-appareil.svg, repris dans gallery-client/index.html)
+
+Dessin original, réalisé pour Profoto par Siriak-DANHO avec l'aide de l'assistant
+Claude Code. Il est construit forme par forme (silhouette, poignée, objectif,
+diaphragme) : aucune image tierce n'est reprise ni décalquée, et il ne porte
+ni marque ni inscription.
+
+Licence : celle du projet (GPL-3.0), comme le reste de la contribution.

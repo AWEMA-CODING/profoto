@@ -18,6 +18,15 @@ const rpc=async(method,p)=>new Promise((resolve,reject)=>{const child=spawn(pyth
   const file=path.join(root,'apercu-'+label+'.png');await page.screenshot({path:file,fullPage:false});shots.push(file);
   if(label==='ordinateur'){await page.click('#quote-toggle');await page.locator('#grid').scrollIntoViewIfNeeded();const f2=path.join(root,'apercu-'+label+'-grille.png');await page.screenshot({path:f2});shots.push(f2);}
   assert.deepEqual(errors,[]);await page.close();}
+ // Opening animation: never under a test tool; with the demo setting "force" it plays, a tap skips it, and left alone it ends by itself.
+ {const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[],layer=()=>page.evaluate(()=>!!document.getElementById('intro'));
+  page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|Refused to/i.test(m.text()))errors.push(m.text());});
+  await page.goto(g.selectionUrl);assert.equal(await layer(),false,'opening animation played under a test tool');
+  await page.evaluate(()=>localStorage.setItem('profoto.intro','force'));await page.reload();assert.equal(await layer(),true,'opening animation missing with "force"');
+  assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('intro-play')),true);
+  await page.mouse.click(195,400);assert.equal(await layer(),false,'a tap did not skip the opening animation');
+  await page.reload();assert.equal(await layer(),true);await page.waitForFunction(()=>!document.getElementById('intro'),null,{timeout:8000});
+  await page.locator('#code').click();assert.deepEqual(errors,[]);await page.close();}
  const state=JSON.parse(fs.readFileSync(path.join(root,'data','galleries.json'),'utf8'))[0];assert.equal(state.selected.length,4);assert.equal(Object.values(state.modes).filter(m=>m==='raw').length,1);
  // Mode clair : sombre par défaut ; bascule au clavier et au clic (attribut, clé, aria-pressed, icône visible) ; gardé après rechargement ; la visionneuse reste sombre ; aucune violation de la CSP.
  {const page=await browser.newPage({viewport:{width:1280,height:900}}),errs=[];await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.error('CSP '+e.violatedDirective)));page.on('pageerror',e=>errs.push(String(e)));page.on('console',m=>{if(/^CSP |Content Security Policy|Refused to/.test(m.text()))errs.push(m.text());});

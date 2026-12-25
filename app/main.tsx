@@ -18,6 +18,7 @@ import {Home} from './Home';
 import {Navigation,Section} from './Navigation';
 import {UpdateBanner} from './UpdateBanner';
 import {Retouch} from './Retouch';
+import {Intro} from './Intro';
 
 type Plan={x:number;y:number;w:number;h:number;variant:number;anchor:string;contrast:number;review:boolean;reason:string};
 type Photo={id:string;name:string;width:number;height:number;preview:string;original:string;plan:Plan|null;manual:boolean;review:boolean;reason:string;faces:number[][];pending?:boolean;version:number};
