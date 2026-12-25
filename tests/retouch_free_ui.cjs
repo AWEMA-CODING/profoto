@@ -27,6 +27,27 @@ const checks=[];const ok=l=>{checks.push(l);console.log('✓',l);};
   const exposure=page.locator('#rt-exposure');await exposure.focus();for(let i=0;i<6;i++)await exposure.press('ArrowRight');
   for(let i=0;i<40;i++){if((await state()).photos.find(p=>p.id===id).recipe.exposure===.3)break;await page.waitForTimeout(150);}
   assert.equal((await state()).photos.find(p=>p.id===id).recipe.exposure,.3);ok('Curseurs libres : exposition réglée et enregistrée');
+  // Remise à zéro d'un groupe : un bouton par section, visible au survol, qui n'agit que sur sa section.
+  const recette=async()=>(await state()).photos.find(p=>p.id===id).recipe;
+  const attendre=async(test,message)=>{for(let i=0;i<40;i++){if(test(await recette()))return;await page.waitForTimeout(150);}assert.fail(message+' : '+JSON.stringify(await recette()));};
+  const zero=titre=>page.getByRole('button',{name:'Remettre à zéro : '+titre,exact:true}),opacite=b=>b.evaluate(e=>+getComputedStyle(e).opacity);
+  assert.equal(await page.locator('.rt-section .rt-reset').count(),4);for(const titre of ['Lumière','Couleur','Portrait','Détails'])assert.equal(await zero(titre).count(),1,titre);
+  const saturation=page.locator('#rt-saturation');await saturation.focus();for(let i=0;i<5;i++)await saturation.press('ArrowRight');
+  const courbe=page.locator('#rt-curveMidtones');await courbe.focus();for(let i=0;i<4;i++)await courbe.press('ArrowRight');
+  await attendre(r=>r.saturation===5&&r.exposure===.3&&r.curveMidtones===4,'Saturation ou courbe non enregistrée');
+  await page.mouse.move(400,400);await page.waitForTimeout(400);assert.equal(await opacite(zero('Lumière')),0,'Le bouton doit être caché hors survol.');
+  await page.locator('.rt-section',{has:page.locator('#rt-exposure')}).hover();await page.waitForTimeout(400);assert.equal(await opacite(zero('Lumière')),1,'Le bouton doit apparaître au survol de sa section.');
+  assert.ok(await zero('Détails').isDisabled(),'Rien à remettre à zéro dans Détails.');
+  await zero('Lumière').click();await attendre(r=>r.exposure===0,'Lumière non remise à zéro');
+  const apres=await recette();for(const k of ['exposure','contrast','highlights','shadows','whites','blacks','curveShadows','curveMidtones','curveHighlights'])assert.equal(apres[k],0,k);assert.equal(apres.saturation,5,'La section Couleur ne doit pas bouger.');
+  await page.waitForFunction(()=>document.querySelector('#rt-exposure').value==='0');assert.ok(await zero('Lumière').isDisabled());
+  ok('Remise à zéro de Lumière, courbe de tons comprise : bouton au survol, Couleur intacte');
+  // Un réglage tout juste modifié dans une autre section, pas encore enregistré, ne doit pas être perdu.
+  const contraste=page.locator('#rt-contrast');await contraste.focus();await contraste.press('ArrowRight');await contraste.press('ArrowRight');
+  await page.evaluate(()=>document.querySelector('.rt-reset[aria-label="Remettre à zéro : Couleur"]').click());
+  await attendre(r=>r.saturation===0&&r.contrast===2,'Couleur non remise à zéro, ou contraste perdu');
+  await page.waitForFunction(()=>document.querySelector('#rt-saturation').value==='0'&&document.querySelector('#rt-contrast').value==='2');
+  ok('Remise à zéro de Couleur : le réglage en attente d’une autre section est gardé');
   await page.screenshot({path:path.join(proof,'version-gratuite.png')});
   console.log(JSON.stringify({passed:true,checks},null,1));
  }finally{await app.close();}

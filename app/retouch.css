@@ -77,6 +77,10 @@ html:not([data-experience=classic]) .retouch-screen{height:calc(100vh - 52px);mi
 .rt-section summary{list-style:none}.rt-section summary::-webkit-details-marker{display:none}.rt-section summary::after{content:'▾';margin-left:auto;color:var(--muted);font-size:10px}.rt-section:not([open]) summary::after{content:'▸'}.rt-section summary small+*{margin-left:0}
 .rt-status{padding-right:150px}
 .rt-panel-foot{padding-right:130px}
+/* Remise à zéro d'une section : le bouton apparaît au survol de la section, ou quand il reçoit le focus au clavier. */
+.rt-section summary .rt-reset{margin-left:auto;padding:2px 0;gap:5px;font-size:10px;font-weight:500;letter-spacing:0;opacity:0;transition:opacity .16s}
+.rt-section:hover summary .rt-reset,.rt-section summary .rt-reset:focus-visible{opacity:1}.rt-section summary .rt-reset:disabled{cursor:default;color:var(--muted)}.rt-section:hover summary .rt-reset:disabled{opacity:.45}
+.rt-section summary:has(.rt-reset) small{margin-left:8px}.rt-section summary:has(.rt-reset)::after{margin-left:8px}
 .rt-section summary .rt-pro{margin-left:8px;font-size:9px;letter-spacing:.08em;color:#17150f!important;background:#c8a77a;border-radius:3px;padding:1px 5px;font-weight:700;line-height:1.4}
 .rt-locked{display:flex;gap:7px;align-items:flex-start;color:var(--muted,#9b9b93);font-size:12px;line-height:1.45;margin:4px 0 8px}
 .rt-zone-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0 8px}
