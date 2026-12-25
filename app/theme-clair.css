@@ -1,0 +1,553 @@
+/* Mode clair. Fichier fabriqué par scripts/theme-clair.cjs à partir des feuilles sombres : ne pas le modifier à la main.
+   Corriger dans theme-clair-retouches.css ou dans le script, puis relancer : node scripts/theme-clair.cjs */
+:root[data-theme=clair]{color-scheme:light}
+@scope (:root[data-theme=clair]) to (.photo-viewer,.contact-viewer,.compare-images,.rt-stage,.editor-stage,.logo-slot){
+/* style.css */
+:scope{color:#141410;background:#faf8f3;--bg:#f3f1ec;--panel:#fbfaf7;--line:#d9d5cc;--muted:#5c5e63;--paper:#17181a}
+:scope button:focus-visible,:scope input:focus-visible,:scope summary:focus-visible,:scope select:focus-visible{outline:2px solid #a28256}
+:scope .header-sep{background:#eae8e2}
+:scope .project-name{color:#3c3c36}
+:scope .local{color:#40403a;border:1px solid #cfccc3}
+:scope .local svg{color:#7a5a2e}
+:scope .quiet{color:#31312b}
+:scope .icon-button:hover{background:#17181a05}
+:scope .title-dot{color:#7a5a2e}
+:scope .secondary{border-color:#c8c5bd}
+:scope .secondary:hover{background:#17181a04}
+:scope .primary{border-color:#a28256}
+:scope .filters>button.active{border-bottom-color:#a28256}
+:scope .count{background:#edebe6;color:#464640}
+:scope .active .count{color:#7a5a2e}
+:scope .toolbar-right{color:#64645d}
+:scope .toolbar-right>svg{color:#7a5a2e}
+:scope .photo-scroll{scrollbar-color:#c2bfb7 transparent}
+:scope .photo-frame{background:#fefdf8;border:1px solid #cecbc3}
+:scope .photo-frame>img{background:#f5f4ef}
+:scope .photo-button:hover .photo-frame{border-color:#a28256}
+:scope .photo-meta strong{color:#24241e}
+:scope .photo-status{color:#4b4d47}
+:scope .warning{color:#76531f}
+:scope .review-badge{background:#fdfbf6dd;border:1px solid #8e672c55;color:#715527}
+:scope .open-photo{background:#f5f3eebb;border:1px solid #17181a2e}
+:scope .sidebar{background:#fefcf7}
+:scope .side-heading{border-bottom:1px solid #17181a05}
+:scope .side-heading svg{color:#484842}
+:scope .mini-badge{color:#64645d;border:1px solid #cecbc2}
+:scope .side-scroll{scrollbar-color:#c0beb5 transparent}
+:scope label{color:#21211c}
+:scope .section-heading>span{color:#64645d}
+:scope .logo-slot{background:#f6f4ef;border:1px dashed #c0beb5;color:#575751}
+:scope .logo-slot.light{border-color:#44443e}
+:scope .hint{color:#5e5e58}
+:scope .hint.subtle{color:#64645d}
+:scope .segmented{border:1px solid #c8c5bd}
+:scope .segmented button{color:#40403a}
+:scope .segmented button+button{border-left:1px solid #ccc9c0}
+:scope .segmented .selected{color:#7a5a2e}
+:scope .auto-pill{color:#5f5e2c!important}
+:scope .auto-pill svg{color:#7a5a2e}
+:scope .placement-description svg{color:#50504a}
+:scope .placement-description p{color:#5a5a54}
+:scope .small-label{color:#3c3b36}
+:scope .anchor-grid{border:1px solid #cbc8c0;background:#faf9f3}
+:scope .anchor-grid button{background:#f3f1ec;border:1px solid #bcb9b1}
+:scope .anchor-grid button.chosen{border-color:#a28256}
+:scope .anchor-grid button.chosen>span{background:#fefcf7}
+:scope .toggle-label label svg{color:#3f3f39}
+:scope .switch{border:1px solid #b6b4ab;background:#d6d3cb}
+:scope .switch.on{border-color:#a28256}
+:scope .switch.on>span{background:#fcfbf5}
+:scope input:not([type=range]):not([type=checkbox]),:scope select{background:#faf8f3;border:1px solid #c8c5bd}
+:scope input::placeholder{color:#64645d}
+:scope .advanced summary{color:#3f3f39}
+:scope .range-label>span{color:#7a5a2e}
+:scope .text-button{color:#43433d}
+:scope .sidebar-note{color:#64645d}
+:scope .statusbar{background:#fcfbf6}
+:scope .status-icon{border:1px solid #c1c195;color:#7a5a2e}
+:scope .footer-detail{color:#5b5b54;border-left:1px solid #c8c5bd}
+:scope .originals{color:#64645d}
+:scope .originals svg{color:#505049}
+:scope .progress-track{background:#d9d6ce}
+:scope .error-link{color:#76531f}
+:scope .empty-card{border:1px solid #b6b3ab}
+:scope .empty-card.back{background:#ffffff;border-color:#cdcac1}
+:scope .empty-card.front{background:linear-gradient(145deg,#efede8,#fefcf7);color:#5f5e2c}
+:scope .empty-card.front:after{border:1px dashed #17181a0b}
+:scope .sample-mark{color:#5f5e2c}
+:scope .spark{color:#7a5a2e;background:#f7f5f0;border:1px solid #c0c197}
+:scope .empty .eyebrow{color:#5f5e2c}
+:scope .empty p{color:#52524c}
+:scope .format-note{color:#64645d}
+:scope .empty-steps{border-top:1px solid #d4d1c9;color:#5b5a54}
+:scope .empty-steps>span>span{color:#5f5e2c;border:1px solid #c0c0a4}
+:scope .empty.compact>svg{color:#7a5a2e}
+:scope .dialog{background:#ffffff;border:1px solid #c3c1b8;box-shadow:0 20px 100px #0000002e}
+:scope .dialog-icon{color:#7a5a2e;border:1px solid #d5d62a28}
+:scope .dialog p{color:#4f4f49}
+:scope .notice{border:1px solid #c1c19555;color:#5f5e2c}
+:scope .notice svg{color:#7a5a2e}
+:scope .folder-select{background:#f9f7f2;border:1px solid #c1beb5;color:#393933}
+:scope .checkbox-label{color:#3f3f39}
+:scope .export-recap{color:#4f5049;border-block:1px solid #cdcac1}
+:scope .export-recap svg{color:#7a5a2e}
+:scope .identify-drop{border:1px dashed #c0c19e;color:#5f5e2c}
+:scope .identify-drop>span{color:#64645d}
+:scope .identify-drop>svg{color:#7a5a2e}
+:scope .identify-result{border:1px solid #c0c0a5}
+:scope .identify-result.known{border-color:#a1c9ab}
+:scope .about-brand{color:#7a5a2e}
+:scope .toast{background:#eeece6;border:1px solid #c0c0a6;color:#1f1f1a;box-shadow:0 8px 30px #00000026}
+:scope .toast>svg{color:#7a5a2e}
+:scope .drop-overlay{background:#fcfaf5ef;border:2px dashed #a28256;color:#7a5a2e}
+:scope .editor{border:1px solid #cac7be;background:#fcfbf5}
+:scope .editor-stage{background:#f8f7f1}
+:scope .editing-image{box-shadow:0 5px 25px #00000017}
+:scope .draggable-logo{outline:1px dashed #d5d62a99}
+:scope .face-box{border:1px solid #cd9649}
+:scope .nav-photo{border:1px solid #c4c1b9}
+:scope .editor-size span{color:#5f5e2c}
+:scope .variant-buttons button{border:1px solid #c1beb6}
+:scope .variant-buttons button.chosen{border-color:#828126;color:#7a5a2e}
+:scope .zones-on{color:#7a5a2e;border-color:#656522}
+:scope .loading{color:#5f5e2c}
+:scope .brand-symbol{color:#7a5a2e}
+:scope .session-item.chosen{border-color:#7c7b18;background:#fbf9f4}
+:scope .session-item small{color:#7a5a2e}
+:scope .gallery-detail label{color:#3c3c36}
+:scope .gallery-detail input{background:#ffffff;border:1px solid #c0bdb5}
+:scope .gallery-progress .done{color:#2c6850}
+:scope .access-code{color:#7a5a2e}
+:scope .selection-summary{background:#fdfcf7;border:1px solid #ccc9c1}
+:scope .selected-names span{background:#f3f1ec}
+:scope .gallery-welcome>svg{color:#7a5a2e}
+:scope .gallery-message{border:1px solid #c1c195;color:#7a5a2e!important}
+:scope .main-navigation button:hover{background:#17181a03}
+:scope .main-navigation button.active{border-color:#c0c0a1;background:#f1efea;color:#7a5a2e}
+:scope .main-navigation button:focus-visible,:scope .home-choice:focus-visible{outline:2px solid #a28256}
+:scope .home-screen{background:#faf8f3}
+:scope .home-edition{color:#2c2c26}
+:scope .home-edition span{color:#64645d}
+:scope .home-choice{background:#fffdf8;border:1px solid #ccc9c1}
+:scope .home-choice:hover{border-color:#79792c;background:#fdfcf6}
+:scope .choice-top{color:#7a5a2e}
+:scope .choice-number{color:#64645d}
+:scope .signature-art{background:#edebe6}
+:scope .signature-art:after{background:linear-gradient(90deg,#f4f2ed44,#f4f2edb0)}
+:scope .art-frame{border:1px solid #17181a2e}
+:scope .art-signature{color:#5f5d2c}
+:scope .art-check{color:#7a5a2e}
+:scope .gallery-art{background:#f3f2ed}
+:scope .art-gallery{border:1px solid #c0c19c;background:#fefcf7}
+:scope .art-gallery-head,:scope .art-gallery-foot{color:#2a2a24}
+:scope .art-status,:scope .art-gallery-foot{color:#7a5a2e}
+:scope .art-thumbnails>span{border:1px solid #c0bdb4;background:linear-gradient(145deg,#cac7be 45%,#ffffff 46%)}
+:scope .art-thumbnails>span:nth-child(2){background:linear-gradient(45deg,#f6f4ef 45%,#b4b0a4 46%)}
+:scope .art-thumbnails>span:nth-child(3){background:linear-gradient(145deg,#6c6b45 45%,#eeede7 46%)}
+:scope .art-thumbnails>span.picked{border-color:#a4a41e;color:#7a5a2e}
+:scope .choice-steps{color:#5f5e2c}
+:scope .choice-bottom{border-top:1px solid #ccc9c1;color:#363630}
+:scope .choice-bottom>svg{color:#7a5a2e}
+:scope .home-footer{color:#64645d}
+:scope .sharing-state.online{color:#2c6850}
+:scope .sharing-banner{border:1px solid #cac7bf;background:#fefcf7}
+:scope .sharing-banner.online{background:#fdfbf6;border-color:#b0c5ab}
+:scope .sharing-banner-copy>svg{color:#7a5a2e}
+:scope .quota-badge{border:1px solid #c8c5bd;color:#7a5a2e}
+:scope .gallery-progress li{color:#64645d}
+:scope .gallery-progress li>span{border:1px solid #c4c1b9}
+:scope .gallery-progress li.current{color:#7a5a2e}
+:scope .gallery-progress li.current>span{border-color:#a28256;background:#f0eee9}
+:scope .gallery-progress li.done{color:#2c6850}
+:scope .gallery-progress li.done>span{border-color:#b1c4ab}
+:scope .step-index{color:#5f5e2c}
+:scope .gallery-disclosure summary{color:#44443e}
+:scope .gallery-disclosure[open]>summary{color:#7a5a2e}
+:scope .danger-text{color:#7e4c3f}
+:scope .gallery-import{border:1px dashed #c0c0a2}
+:scope .gallery-import>svg{color:#7a5a2e}
+:scope .gallery-detail button:focus-visible,:scope .session-item:focus-visible,:scope summary:focus-visible{outline:2px solid #a28256}
+:scope .brand-dialog{background:#fefcf7;border:1px solid #c2bfb7;box-shadow:0 25px 90px #0000003d}
+:scope .brand-dialog-body{scrollbar-color:#c0beb5 transparent}
+:scope .brand-dialog-body input:not([type=checkbox]):not([type=range]){border:1px solid #c1beb5;background:#faf9f3}
+:scope .brand-name-field>label{color:#383832}
+:scope .brand-dialog-footer{background:#fffdf8}
+:scope .brand-error{color:#7d4d3b;background:#f4f2ed;border:1px solid #e1b1a1}
+:scope .brand-search{background:#faf9f3;border:1px solid #c1beb5}
+:scope .brand-kit-card{border:1px solid #c8c6bd;background:#ffffff}
+:scope .brand-kit-card.active{border-color:#69681f}
+:scope .on-dark{background:#f9f7f2;color:#151510}
+:scope .brand-mini-variants>span{border:1px solid #c1beb5}
+:scope .brand-wizard-steps li{color:#64645d}
+:scope .brand-wizard-steps li>span{border:1px solid #c1beb6}
+:scope .brand-wizard-steps .current{color:#7a5a2e}
+:scope .brand-wizard-steps .current>span{border-color:#9c9b16}
+:scope .brand-wizard-steps .done{color:#2c6850}
+:scope .brand-import-panel{border:1px dashed #c0c0a2}
+:scope .brand-import-symbol{border:1px solid #c0c195;color:#7a5a2e;background:#f3f1ec}
+:scope .brand-backdrops{border:1px solid #bfbdb4}
+:scope .brand-backdrops>button{border-right:1px solid #bfbdb4;color:#494943}
+:scope .brand-backdrops>button.chosen{color:#7a5a2e;background:#e7e7d1}
+:scope .brand-comparison figcaption>span{color:#5f5e2c}
+:scope .brand-large-preview{border:1px solid #c1beb5}
+:scope .brand-warning{background:#f2f0eb;border:1px solid #cdbb9c;color:#71552a}
+:scope .brand-adjustments{border:1px solid #cac7be}
+:scope .brand-adjustments>summary{color:#5f5e2c}
+:scope .brand-adjustments[open]>summary{color:#7a5a2e}
+:scope .brand-sensitivity>label{color:#3b3b35}
+:scope .brand-sensitivity strong{color:#7a5a2e}
+:scope .brand-checkbox{color:#5f5e2c!important}
+:scope .brand-generated-grid>figure>div{border:1px solid #c1beb5}
+:scope .brand-generated-grid figcaption{color:#474841}
+:scope .brand-dialog button:focus-visible,:scope .brand-dialog input:focus-visible,:scope .brand-dialog summary:focus-visible{outline:2px solid #a28256}
+:scope .brand-negative{border:1px solid #c4c2b9;background:#fbf9f4}
+:scope .brand-kit-manage .danger-text{color:#7e4c3f}
+:scope .brand-save-reason{color:#7a5a2e}
+/* cinematic.css */
+:scope{--bg:#f3f1ec;--panel:#fbfaf7;--surface-raised:#ffffff;--line:#d9d5cc;--paper:#17181a;--muted:#5c5e63}
+:scope button:focus-visible,:scope a:focus-visible,:scope input:focus-visible,:scope select:focus-visible,:scope summary:focus-visible{outline:2px solid #a28256}
+:scope .button.primary{border:1px solid #a28256}
+:scope .button.secondary{background:#fcfbf6;border-color:#ccc9c1;color:#2d2d2c}
+:scope .button.secondary:hover:not(:disabled){background:#f9f7f2;border-color:#b1aea6}
+:scope .quiet{color:#494a4e}
+:scope .eyebrow{color:#73542b}
+:scope .title-dot{color:#7a5a2e}
+:scope .topbar{background:#f5f3ee!important;border-bottom:1px solid #dddad1}
+:scope .studio-breadcrumb>span{color:#616369}
+:scope .studio-breadcrumb>i{color:#66696f}
+:scope .studio-rail{background:#f6f5ef;border-right:1px solid #dad7cf}
+:scope .studio-wordmark>span{color:#72552b;border:1px solid #cabba7}
+:scope .studio-wordmark small{color:#636366}
+:scope .rail-search{background:#fefcf7;border:1px solid #d6d3ca;color:#55575b}
+:scope .rail-search>kbd{color:#616369}
+:scope .main-navigation>p{color:#606369}
+:scope .main-navigation button{color:#606369}
+:scope .main-navigation button:hover{background:#fefcf7;color:#232321}
+:scope .main-navigation button.active{background:#ffffff;border-color:#d6d3cb;color:#71552a}
+:scope .rail-connection{color:#616369}
+:scope .rail-collapse{color:#616369}
+:scope .rail-footer>small{color:#66696f}
+:scope .command-palette{background:#fefcf7;border:1px solid #c9c6be;box-shadow:0 25px 100px #00000045}
+:scope .command-search{color:#606369}
+:scope .command-search button{color:#616369;background:#f8f7f2;border:1px solid #c8c5bd}
+:scope .command-results>button{color:#404348}
+:scope .command-results>button.current{background:#eeede7;color:#72552b}
+:scope .command-palette>footer{color:#606369;border-top:1px solid #d9d6cd}
+:scope .overview-title h1>span{color:#7a5a2e}
+:scope .recent-image{background:#fbf9f4;border:1px solid #dbd8d0}
+:scope .recent-image>span:not(.cover-placeholder){background:#f3f2eddd;color:#23221f}
+:scope .recent-caption p{color:#606369}
+:scope .recent-caption>svg{color:#71552a}
+:scope .recent-status{color:#606469}
+:scope .overview-lower{border-top:1px solid #dbd8d0}
+:scope .priority-row{border-bottom:1px solid #dedbd3;color:#72552b}
+:scope .priority-row strong{color:#2c2c2d}
+:scope .priority-row p{color:#606369}
+:scope .priority-row:hover strong{color:#72552b}
+:scope .activity-row{color:#3d3f42}
+:scope .activity-row span{color:#606369}
+:scope .activity-row time{color:#5f6469}
+:scope .overview-footer{color:#65696f}
+:scope .overview-empty,:scope .studio-empty{color:#606369}
+:scope .overview-empty{border:1px dashed #d3d0c7}
+:scope .overview-empty>h2,:scope .studio-empty>h2{color:#2e2c27}
+:scope .overview-empty>p,:scope .studio-empty>p{color:#606369}
+:scope .activity-empty{color:#606369}
+:scope .cover-placeholder{color:#65696f;background:#fdfbf6}
+:scope .cinematic-galleries.sessions-open>.sessions{background:#faf9f4;border-right:1px solid #c8c6bd;box-shadow:12px 0 25px #0000001f}
+:scope .sharing-banner{background:#fcfaf5;border-color:#d4d2c9}
+:scope .sharing-banner.online{background:#fdfbf6;border-color:#cdcbc2}
+:scope .sharing-banner-copy>svg{color:#73542b}
+:scope .sharing-banner-copy p{color:#5f6469}
+:scope .collection-heading h1>span{color:#7a5a2e}
+:scope .collection-heading p:not(.eyebrow){color:#606369}
+:scope .collection-toolbar{border-top:1px solid #d8d5cd;border-bottom:1px solid #d8d5cd}
+:scope .collection-search{color:#5f6469}
+:scope .collection-toolbar>select{background:#fbf9f4;border:1px solid #d2cfc7;color:#4f5258}
+:scope .view-switch{border:1px solid #d0cec5}
+:scope .view-switch>button{color:#606469}
+:scope .view-switch>button.active,:scope .view-switch>button[aria-pressed=true]{background:#eceae4;color:#73542b}
+:scope .collection-meta{color:#5f6469}
+:scope .collection-meta label{color:#5f6469!important}
+:scope .collection-card{border-bottom:1px solid #dad7ce}
+:scope .collection-cover{border:1px solid #dad7ce;background:#f9f7f2}
+:scope .cover-count{background:#f4f2edd9;color:#262a2e}
+:scope .collection-check{border:1px solid #585c61;background:#f7f6f1cf;color:#70562a}
+:scope .collection-card.marked .collection-check{border-color:#a28256;background:#ecd5b4}
+:scope .collection-card.marked .collection-cover{border-color:#866940}
+:scope .collection-card-info p{color:#5f6469}
+:scope .collection-card-info small{color:#5f6469}
+:scope .status-pill{color:#5d6167}
+:scope .status-pill.confirmed{color:#306751}
+:scope .work-selection-bar{background:#ffffff;border:1px solid #ccc9c1;color:#70562a}
+:scope .gallery-page-title p{color:#5f6469}
+:scope .quota-badge{background:#fbf9f4;border-color:#d2d0c7;color:#72552b}
+:scope .quota-badge>span{color:#5f6469}
+:scope .gallery-progress{border-bottom-color:#d7d5cc}
+:scope .gallery-progress li.current{color:#72552b}
+:scope .gallery-progress li.current>span{background:#fcfbf6;border-color:#846944}
+:scope .gallery-inspector{border-left:1px solid #d7d4cb}
+:scope .inspector-toggle>summary{color:#606469;border-bottom:1px solid #d4d1c9}
+:scope .gallery-inspector p{color:#606469}
+:scope .gallery-inspector .share-link input{background:#fcfbf5;border-color:#d1cec6}
+:scope .gallery-inspector .access-code{color:#72552b}
+:scope .gallery-inspector .gallery-disclosure{border-color:#d5d2ca}
+:scope .gallery-inspector summary{color:#575a60}
+:scope .gallery-inspector .delivery-block{border-top-color:#d5d2ca}
+:scope .gallery-create label{color:#4f5358}
+:scope .gallery-create input{background:#fdfbf6;border-color:#cccac1;color:#252525}
+:scope .gallery-import{background:#fbf9f4;border-color:#c6c3bb}
+:scope .gallery-import>svg{color:#73542b}
+:scope .gallery-message{color:#71562a!important;background:#fffdf8;border-color:#c7bda8}
+:scope .contact-sheet>header p{color:#3e5d81}
+:scope .contact-toolbar{border-bottom:1px solid #d6d3cb}
+:scope .contact-toolbar>button{color:#606469}
+:scope .contact-toolbar>button.active{color:#72552b}
+:scope .contact-toolbar>button>span{color:#606469}
+:scope .contact-grid>article{border:1px solid #d8d5cc;background:#faf8f3}
+:scope .contact-image{background:#f7f6f1}
+:scope .contact-grid>article>div{color:#405c82}
+:scope .contact-check{border:1px solid #aebfd6;color:#72552b}
+:scope .contact-grid>article.marked{border-color:#826640}
+:scope .contact-grid>article.marked .contact-check{background:#edd5b5;border-color:#826640}
+:scope .client-choice{background:#d1efe2e8;border:1px solid #9bcab3;color:#32674f}
+:scope .photo-viewer{background:#f3f1ec;border:1px solid #c9c6be;color:#2a2b2b}
+:scope .photo-viewer>header{border-bottom:1px solid #d5d2c9}
+:scope .viewer-stage>button{border:1px solid #adc0d7;color:#71562a}
+:scope .photo-viewer>footer{color:#3f5d82;border-top:1px solid #d5d2c9}
+:scope .compare-images figcaption{color:#415c82}
+:scope .main-panel{background:#f5f3ee}
+:scope .sidebar{background:#faf8f3;border-left-color:#d3d1c8}
+:scope .side-heading{border-bottom-color:#d3d1c8;color:#303439}
+:scope .side-scroll>section{border-color:#d3d1c8}
+:scope .section-heading label{color:#484c52}
+:scope .mini-badge{color:#435b82;border-color:#c2bfb7;background:#fcfaf5}
+:scope .photo-card{background:#fcfbf5;border:1px solid #afbfd6}
+:scope .photo-card .photo-frame{background:#f6f4ef}
+:scope .photo-meta{background:#fcfbf5}
+:scope .photo-meta strong{color:#2d3035}
+:scope .photo-status{color:#3e5d81}
+:scope .review-badge{background:#e7e4de;color:#72552b}
+:scope .toolbar{border-color:#d3d1c8}
+:scope .filters button{color:#405c82}
+:scope .filters button.active{color:#71552a}
+:scope .count{background:#d7e7ff;color:#425c82}
+:scope .sidebar .button.secondary{background:#fdfbf6;border-color:#b1bfd4}
+:scope .logo-slot{background:#f9f7f2;border-color:#adbfdc}
+:scope .statusbar{background:#fbf9f4;border-top-color:#acc0d9}
+:scope .status-icon{background:#cfebe1;color:#33674e}
+:scope .notice{background:#fcfaf5;border-color:#c9bca7;color:#6e5729}
+:scope .dialog,:scope .editor,:scope .brand-dialog{background:#faf9f3;border-color:#c4c1b9;box-shadow:0 25px 70px #0000003d}
+:scope .dialog p{color:#52565c}
+:scope .dialog-icon{color:#72552b;background:#faf9f3;border-color:#bebbb3}
+:scope .folder-select,:scope .export-recap,:scope .identify-drop{background:#ffffff;border-color:#b0bfd6;color:#3f5d82}
+:scope .editor>header,:scope .editor-footer,:scope .brand-dialog-header,:scope .brand-dialog-footer{background:#fefcf7;border-color:#acc0d9}
+:scope .editor-stage{background:#f2f1ec}
+:scope .draggable-logo{outline-color:#a28256cc}
+:scope .face-box{border-color:#b18b58}
+:scope .brand-kit-card{background:#ffffff;border-color:#acc0d9}
+:scope .brand-kit-card.active{border-color:#816843}
+:scope .brand-kit-card-content p{color:#415c82}
+:scope .brand-dialog-body{color:#272a2f}
+:scope .brand-library-toolbar .brand-search{background:#fefcf7;border-color:#afbfd8}
+:scope .brand-dialog-body input:not([type=checkbox]):not([type=range]){background:#fefcf7;border-color:#acbfdc;color:#23262b}
+:scope .brand-negative{background:#fbf9f4;border-color:#c4c1b8}
+:scope .brand-adjustments{border-color:#adbfda}
+:scope .brand-footer-approval{color:#71552a!important}
+:scope .brand-dialog-footer .brand-save-reason{color:#72552b}
+:scope .brand-kit-manage .danger-text,:scope .danger-text{color:#804946}
+:scope .toast{background:#fcfaf5;border-color:#cdbaa3;color:#71552a}
+:scope .loading{background:#f3f1ec}
+:scope .about-brand,:scope .brand-symbol{color:#7a5a2e}
+:scope .sample-mark{color:#7a5a2e}
+:scope .empty-art .spark{background:#f9f7f2;color:#7a5a2e}
+:scope .empty-steps{border-color:#d2cfc6}
+:scope .empty-card{background:#f9f8f2!important;border-color:#afbfd6!important}
+:scope .drop-overlay{border-color:#a28256;background:#faf8f3ed;color:#71552a}
+:scope .main-navigation>p{color:#606369}
+:scope .rail-connection{color:#575b60}
+:scope .rail-collapse{color:#575b60}
+:scope .recent-caption p{color:#565a5f}
+:scope .recent-status{color:#595c62}
+:scope .priority-row p{color:#575a60}
+:scope .activity-row span{color:#52565c}
+:scope .activity-row time{color:#405c82}
+:scope .overview-footer{color:#3f5d82}
+:scope .collection-meta{color:#405c82}
+:scope .collection-meta label{color:#52565c!important}
+:scope .collection-card-info p{color:#3f5c82}
+:scope .collection-card-info small,:scope .status-pill{color:#405c82}
+:scope .status-pill.confirmed{color:#33674e}
+:scope .contact-sheet>header p{color:#425c82}
+:scope .contact-toolbar>button{color:#415c82}
+:scope .contact-toolbar>button>span{color:#425b82}
+:scope .contact-grid>article>div{color:#415c82}
+:scope .gallery-inspector p,:scope .gallery-inspector summary{color:#425c82}
+:scope .sharing-banner-copy p{color:#51555a}
+:scope .gallery-page-title p{color:#435b82}
+:scope .photo-viewer>footer{color:#415c82}
+:scope .collection-context{background:#fcfaf5;border:1px solid #afbfd8;box-shadow:0 12px 40px #00000036}
+:scope .collection-context>button{color:#2b2e33}
+:scope .collection-context>button:hover,:scope .collection-context>button:focus{background:#e4e2db}
+:scope .rail-footer>small{color:#606369}
+@media(max-width:1000px){
+:scope .gallery-inspector{border-top:1px solid #afbfd4}
+}
+/* experience.css */
+:scope .experience-switch{background:#fcfbf6;border-bottom:1px solid #cbc8c0;color:#3b3c3e}
+:scope .experience-switch button{color:#2f3032}
+:scope .minimal-intro{color:#505156}
+:scope .minimal-choices>button{background:#fbfaf7;border:1px solid #d3d1c8;color:#191919}
+:scope .minimal-choices p{color:#47484d}
+:scope .minimal-choices>button:hover{border-color:#a28256}
+:scope .minimal-recents{border-top:1px solid #d5d2ca}
+:scope .minimal-recents summary{color:#3b3d41}
+:scope .minimal-recents button{border-bottom:1px solid #d9d6cd;color:#191919}
+:scope .minimal-recents button span{color:#4e5156}
+:scope .next-task{background:#fdfcf6;border:1px solid #c7c4bc}
+:scope .next-task p{color:#3f4247}
+:scope .next-task small{color:#54575d}
+:scope .signature-flow{border-bottom:1px solid #d5d3ca;background:#f7f6f1}
+:scope .signature-flow p{color:#47494f}
+:scope .flow-steps{color:#606369}
+:scope .flow-steps li[aria-current]{color:#221f1a}
+:scope .flow-steps span{border:1px solid #bcb9b1}
+:scope .gallery-journey{border:1px solid #ccc9c1;background:#faf9f3}
+:scope .gallery-journey p,:scope .gallery-journey small{color:#42454a}
+:scope .gallery-journey button[aria-pressed=true]{color:#6e5729;border-bottom:1px solid #a28256}
+:scope .extra-tools>summary{color:#3a3c41}
+:scope .extra-tools[open]>.top-actions{background:#ffffff;border:1px solid #c5c3ba}
+:scope .flow-more{color:#3d4045}
+:scope .flow-more[open]>button{background:#f9f7f2;border:1px solid #c3c0b7}
+:scope .guide-main h1{color:#17181a}
+:scope .guide-main p{color:#42444a}
+:scope .guide-main .eyebrow{color:#7a5a2e}
+:scope .guide-main label{color:#232326}
+:scope .guide-main input{border:1px solid #c6c3bb;background:#faf9f4;color:#161512}
+:scope .guide-main input:focus{outline:2px solid #a28256}
+:scope .guide-main button:focus-visible,:scope .guide-main summary:focus-visible{outline:2px solid #a28256}
+:scope .guide-collections>button{border:1px solid #d2cfc7;background:#fbfaf7;color:#1c1a17}
+:scope .guide-collections>button>img{background:#f2f1ec}
+:scope .guide-collections span{color:#6c5829}
+:scope .guide-collections>button:hover{border-color:#826a46}
+:scope .guide-empty{color:#42444a}
+:scope .guide-progress{color:#52555b}
+:scope .guide-progress li>span{border:1px solid #bcb9b1}
+:scope .guide-progress li[aria-current]{color:#6e5729}
+:scope .guide-progress li[aria-current]>span{border-color:#a28256;background:#e7e5de}
+:scope .guide-main .hint{color:#484b50}
+:scope .guide-actions{border-top:1px solid #d0cdc4}
+:scope .guide-import{border:1px dashed #c0bdb5;background:#fbfaf7}
+:scope .guide-import>svg{color:#7a5a2e}
+:scope .guide-main details summary{color:#35373d}
+:scope .guide-file-list ul{color:#43464b}
+:scope .guide-recap{border:1px solid #cac7bf;background:#fbfaf7}
+:scope .guide-recap dt{color:#4a4d53}
+:scope .guide-recap dd{color:#1b1813}
+:scope .guide-feedback{border:1px solid #cabca2;background:#fefcf7;color:#6c5829!important}
+:scope .guide-feedback.error{border-color:#e2b0a5;background:#fcfaf5;color:#7d4c42!important}
+:scope .guide-busy{color:#6e5729!important}
+:scope .guide-code{background:#fcfaf5;border:1px solid #c8c5bd;color:#36393e}
+:scope .guide-code strong{color:#1f1c18}
+:scope .guide-code>span:first-child{color:#1b1914}
+:scope .guide-photo-details{border-top:1px solid #d3d0c8}
+:scope .guide-wait,:scope .guide-retouch{border:1px solid #c8c5bc;background:#faf8f3}
+:scope .guide-folder{color:#3a3e43}
+:scope .guide-management{border-top:1px solid #d3d0c8}
+:scope .flow-more[open]>div{background:#f9f7f2;border:1px solid #c3c0b7}
+:scope[data-experience=guided][data-flow-step="1"] .app .sidebar .side-scroll>section:first-child .button.primary{background:#edebe5;color:#191814;border-color:#bdbab2}
+:scope .guide-actions{background:#f3f1ec}
+:scope .guided-gallery .guide-actions{background:#f7f6f1;border-top:1px solid #cac8bf;box-shadow:0 -8px 24px #00000017}
+:scope .guided-gallery .guide-client-message textarea{border:1px solid #17181a20;background:#17181a06}
+:scope .guided-gallery .guide-offer{border:1px solid #17181a1c}
+:scope .guided-gallery .tag-retouch{color:#735425}
+:scope .guided-gallery .tag-raw{color:#395e80}
+:scope .guided-gallery .guide-offer-editor{border-bottom:1px solid #17181a12}
+:scope .guided-gallery .guide-quote{border:1px solid #17181a1c;background:#17181a04}
+:scope .guided-gallery .guide-quote.due{border-color:#836439}
+:scope .guided-gallery .guide-quote strong{color:#75541e}
+:scope .guided-gallery .guide-fixed-link{border:1px solid #17181a1c;background:#17181a03}
+:scope .guided-gallery .guide-fixed-link code{background:#17181a0b}
+/* online.css */
+:scope .online-card{border:1px solid #cac7bf;background:#fbfaf7}
+:scope .online-panel{border:1px solid #c2bfb7;background:#f8f7f2}
+:scope .online-panel>summary{color:#6e5729}
+:scope .online-panel .hint{color:#484b50}
+:scope .online-link{color:#232326}
+:scope .online-link input{border:1px solid #c6c3bb;background:#f5f4ef;color:#161512}
+:scope .online-code{color:#312f29}
+:scope .online-code strong{color:#1f1c18}
+:scope .online-more summary{color:#4b4e54}
+:scope meter::-webkit-meter-bar{background:#f7f5f0;border:1px solid #cac7bf}
+/* photobooks.css */
+:scope .pb-title p,:scope .pb-warning p,:scope .pb-retouch p{color:#575e5b}
+:scope .pb-toolbar{background:#fcfbf5;border:1px solid #d1cec6}
+:scope .pb-main label{color:#3a403c}
+:scope .pb-main input:not([type=checkbox]):not([type=range]):not([type=color]),:scope .pb-main select{border:1px solid #c2bfb7;background:#f8f6f1;color:#111311}
+:scope .pb-inline button,:scope .pb-pages button{background:#f9f8f2;border:1px solid #c2bfb7;color:#171c18}
+:scope .pb-workspace>section{background:#f9f7f2;border:1px solid #d1cec6}
+:scope .pb-thumbnails article.current{border-color:#aebf8d}
+:scope .pb-thumbnail{background:#edece6}
+:scope .pb-thumbnails small{color:#575e5b}
+:scope .pb-sheet{box-shadow:0 12px 28px #0000002e}
+:scope .pb-edit-preview{background:#edebe5}
+:scope .pb-retouch output{color:#1a1e19}
+:scope .pb-message{background:#d3ecd9}
+:scope .pb-warning,:scope .pb-empty{border:1px solid #b8c3a8}
+:scope .pb-main :focus-visible{outline:2px solid #aebf8d}
+:scope .pb-proof{background:#ffffff;border:1px solid #b3c5a5}
+:scope .pb-proof-note{color:#434843}
+:scope .pb-format-settings{border:1px solid #d1cec6}
+:scope .pb-format-settings summary{color:#232723}
+/* retouch.css */
+:scope .rt-batch button{background:#fcfaf5;border:1px solid #ccc9c0;color:#20201b}
+:scope .rt-thumb{background:#ffffff}
+:scope .rt-thumb.selected{border-color:#69680c}
+:scope .rt-thumb.active{border-color:#a28256}
+:scope .rt-thumb-image{background:#f8f7f1}
+:scope .rt-name{color:#464640}
+:scope .rt-empty svg{color:#7a5a2e}
+:scope .rt-stage{background:#f4f2ed}
+:scope .rt-stage-head .quiet{border:1px solid #ccc9c0}
+:scope .rt-canvas>img{box-shadow:0 10px 40px #0000003d}
+:scope .rt-crop-frame{border:2px solid #a28256;box-shadow:0 0 0 9999px #00000045;background:linear-gradient(#17181a1c,#17181a1c) 33.33% 0/1px 100% no-repeat,linear-gradient(#17181a1c,#17181a1c) 66.66% 0/1px 100% no-repeat,linear-gradient(#17181a1c,#17181a1c) 0 33.33%/100% 1px no-repeat,linear-gradient(#17181a1c,#17181a1c) 0 66.66%/100% 1px no-repeat}
+:scope .rt-slider label{color:#35352f}
+:scope .rt-slider output.changed{color:#7a5a2e}
+:scope .rt-slider input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#d0cdc5 0,#d0cdc5 min(var(--zero),var(--fill)),var(--yellow) min(var(--zero),var(--fill)),var(--yellow) max(var(--zero),var(--fill)),#d0cdc5 max(var(--zero),var(--fill)))}
+:scope .rt-slider input[type=range]::-webkit-slider-thumb{background:#f3f1ec}
+:scope .rt-ratios button{background:#fcfaf5;border:1px solid #ccc9c0}
+:scope .rt-ratios button[aria-pressed=true]{border-color:#a28256}
+:scope .rt-errors{color:#76531f}
+:scope .rt-dialog p{color:#3a3a34}
+:scope .rt-preset-new input,:scope .rt-folder input{background:#ffffff;border:1px solid #c0bdb5}
+:scope .rt-field{color:#3c3c36}
+:scope .rt-locked{color:var(--muted,#64645d)}
+:scope .rt-zone-tabs button{border:1px solid #d3d0c8}
+:scope .rt-zone-tabs button[aria-selected=true]{background:#eae8e2;border-color:var(--yellow,#b39d43)}
+:scope .rt-zone-tools .on{color:var(--yellow,#6b5a08)}
+:scope .rt-auto-amount{border:1px solid var(--line,#393631)}
+/* theme.css */
+:scope .rail-theme{border:1px solid #d9d5cc}
+:scope .rail-theme>button{color:#575b60}
+:scope .rail-theme>button:hover{color:#17181a}
+:scope .rail-theme>button[aria-checked=true]{background:#ffffff;border-color:#aeaca3;color:#17181a}
+:scope .rail-theme>button:focus-visible{outline:2px solid #a28256}
+:scope .command-results>button.command-theme:focus-visible{outline:2px solid #a28256}
+/* update.css */
+:scope .update-banner{border:1px solid #cac7bf;border-left:4px solid var(--accent,#af8124);background:#fbfaf7;box-shadow:0 10px 30px #0000003d;color:#161719}
+:scope .update-text span,:scope .update-text small{color:#414449}
+:scope .update-error{color:#933a33!important}
+:scope .update-close{color:#414449}
+:scope .update-close:hover{color:#0d0d0d;background:#f7f5f0}
+/* user-guide.css */
+:scope .signe-help{border:1px solid #5b6e49;box-shadow:0 4px 20px #0000002e}
+:scope .signe-guide{background:#fcfaf5;color:#151814;border:1px solid #b0c6a2}
+:scope .signe-guide input{background:#f5f3ee;color:#0d0d0d;border:1px solid #b0c6a2}
+:scope .signe-guide details{border-top:1px solid #c6c3bb}
+:scope .signe-guide p{color:#353a36}
+:scope .signe-guide :focus-visible{outline:2px solid #aebf8d}
+:scope .pb-layout button:focus-visible{outline:3px solid #aac8a3}
+:scope .pb-face-zones{border:1px solid #aec6a8}
+}
+/* Les zones photo gardent les couleurs sombres de la charte. */
+:where(:root[data-theme=clair]) :where(.photo-viewer,.contact-viewer,.compare-images,.rt-stage,.editor-stage,.logo-slot){--bg:#111214;--panel:#191b1e;--surface-raised:#24262a;--line:#34363b;--paper:#f3f1ec;--muted:#a5a6aa;color:#f3f1ec;color-scheme:dark}

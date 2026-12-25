@@ -79,6 +79,44 @@ assert r(crop={'x': .1, 'y': .2, 'w': .5, 'h': .5}).shape[:2] == (300, 450)
 rotated = r(angle=8); assert rotated.shape == base.shape and float(rotated[0, 0].sum()) > 0
 check('Exposition, balance des blancs, contraste, ombres, hautes lumières, couleur, netteté, bruit, recadrage, redressement')
 
+# Courbe de tons (3 points) : neutre = identité, points tenus, jamais décroissante.
+assert np.array_equal(r(curveShadows=0, curveMidtones=0, curveHighlights=0), base)
+assert R.is_neutral(R.clean_recipe({'curveShadows': 0})) and not R.is_neutral(R.clean_recipe({'curveMidtones': 1}))
+assert R.clean_recipe({'curveShadows': 500})['curveShadows'] == 100
+lut0 = R.tone_curve_lut(R.neutral_recipe())
+assert np.allclose(lut0, np.linspace(0, 1, 1025), atol=1e-6)
+for s_ in (-100, 0, 100):
+    for m_ in (-100, 0, 100):
+        for h_ in (-100, 0, 100):
+            lut = R.tone_curve_lut(R.clean_recipe({'curveShadows': s_, 'curveMidtones': m_, 'curveHighlights': h_}))
+            assert lut[0] == 0 and lut[-1] == 1 and np.all(np.diff(lut) >= -1e-6), (s_, m_, h_)
+grey_ramp = np.tile(np.linspace(0, 1, 257, dtype=np.float32)[None, :, None], (4, 1, 3))
+up = R.render(grey_ramp, R.clean_recipe({'curveShadows': 100}))[0, :, 0]
+assert abs(float(up[64]) - .37) < .01 and abs(float(up[128]) - .5) < .03 and up[0] == 0 and up[-1] == 1
+down = R.render(grey_ramp, R.clean_recipe({'curveHighlights': -100}))[0, :, 0]
+assert abs(float(down[192]) - .63) < .01 and abs(float(down[128]) - .5) < .03
+mid = R.render(grey_ramp, R.clean_recipe({'curveMidtones': 100}))[0, :, 0]
+assert abs(float(mid[128]) - .62) < .01
+# Même rendu aperçu/export : la courbe ne dépend pas de la taille de l'image.
+small_curve = R.render(grey_ramp[:, ::4], R.clean_recipe({'curveShadows': 60, 'curveHighlights': -40}))
+big_curve = R.render(grey_ramp, R.clean_recipe({'curveShadows': 60, 'curveHighlights': -40}))
+assert np.allclose(small_curve, big_curve[:, ::4], atol=1e-6)
+# Copie par groupes : la courbe voyage avec le groupe Lumière.
+merged_curve = R.merge_groups(n, {**n, 'curveMidtones': 45}, ['light'])
+assert merged_curve['curveMidtones'] == 45
+# S-curve extrême : ombres baissées, hautes lumières relevées, milieu ancré.
+s_curve = R.render(grey_ramp, R.clean_recipe({'curveShadows': -100, 'curveHighlights': 100}))[0, :, 0]
+assert abs(float(s_curve[64]) - .13) < .01 and abs(float(s_curve[128]) - .5) < .01 and abs(float(s_curve[192]) - .87) < .01
+# Recette ancienne (sans les champs courbe) et valeurs abîmées : jamais de casse.
+assert R.clean_recipe({})['curveShadows'] == 0
+assert np.all(np.diff(R.tone_curve_lut({'curveShadows': 500, 'curveMidtones': float('nan')})) >= -1e-6)
+# Aperçu rapide et canal alpha : la courbe donne le même rendu, l'alpha est intact.
+alpha = np.full(grey_ramp.shape[:2], .5, np.float32)
+fast_curve, kept_alpha = R.render(grey_ramp, R.clean_recipe({'curveMidtones': 40}), alpha=alpha, fast=True)
+assert np.array_equal(fast_curve, R.render(grey_ramp, R.clean_recipe({'curveMidtones': 40})))
+assert np.array_equal(kept_alpha, alpha)
+check('Courbe de tons 3 points : identité à zéro, monotonie, points tenus, aperçu = export')
+
 # Aperçu fidèle à l'export : même recette sur 1600 px et sur l'original réduit.
 full = np.asarray(astro.resize((2048, 2048), Image.Resampling.LANCZOS), np.float32) / 255
 recipe = R.clean_recipe({'exposure': .4, 'shadows': 40, 'clarity': 40, 'sharpness': 40, 'vibrance': 30})

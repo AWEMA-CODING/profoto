@@ -20,6 +20,7 @@ Merci de votre aide ! Ce guide tient en une page.
 - Les tests rapides du moteur passent (voir le guide d'installation).
 - Si vous touchez l'export (signature, retouche, livraison), les tests « fichier identique à l'original » passent.
 - Si vous touchez l'interface, ajoutez une capture d'écran à la PR.
+- Si vous changez une couleur dans une feuille de `app/`, relancez `node scripts/theme-clair.cjs` : il refait la feuille du mode clair. Regardez ensuite l'écran en mode clair.
 - La PR dit en 2 ou 3 phrases ce qui change et comment vous l'avez vérifié.
 
 ## 4. Relecture
