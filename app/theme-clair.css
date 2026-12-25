@@ -510,6 +510,7 @@
 :scope .rt-stage{background:#f4f2ed}
 :scope .rt-stage-head .quiet{border:1px solid #ccc9c0}
 :scope .rt-canvas>img{box-shadow:0 10px 40px #0000003d}
+:scope .rt-compare figure{box-shadow:0 10px 40px #0000003d}
 :scope .rt-crop-frame{border:2px solid #a28256;box-shadow:0 0 0 9999px #00000045;background:linear-gradient(#17181a1c,#17181a1c) 33.33% 0/1px 100% no-repeat,linear-gradient(#17181a1c,#17181a1c) 66.66% 0/1px 100% no-repeat,linear-gradient(#17181a1c,#17181a1c) 0 33.33%/100% 1px no-repeat,linear-gradient(#17181a1c,#17181a1c) 0 66.66%/100% 1px no-repeat}
 :scope .rt-slider label{color:#35352f}
 :scope .rt-slider output.changed{color:#7a5a2e}
