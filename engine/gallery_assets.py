@@ -8,6 +8,29 @@ PROOF_EDGE=2048     # épreuves de sélection (avec filigrane)
 FINAL_EDGE=2560     # vignettes des photos finales
 PROOF_QUALITY=88
 FINAL_QUALITY=92
+# Vignettes de la grille : 13 fois plus légères que l'aperçu (≈ 60 Ko au lieu de ≈ 720 Ko), filigrane compris
+# puisqu'elles sont tirées de l'aperçu. Les cases font au plus 320 px de haut : 720 px restent nets sur écran haute définition.
+THUMB_EDGE=720
+THUMB_QUALITY=80
+
+def thumb_name(asset):return asset[:-4]+'-vignette.jpg'
+
+def save_thumb(im,icc,target):
+    t=im.copy();t.thumbnail((THUMB_EDGE,THUMB_EDGE),getattr(getattr(Image,'Resampling',Image),'LANCZOS'))
+    options={'quality':THUMB_QUALITY,'optimize':True}
+    if icc:options['icc_profile']=icc
+    tmp=Path(str(target)+'.tmp');t.save(tmp,'JPEG',**options);tmp.replace(target)
+
+def thumbs(items):
+    # Galeries créées avant les vignettes : fabriquées à la demande depuis l'aperçu existant.
+    done=[]
+    for item in items:
+        source,target=Path(item['source']),Path(item['target'])
+        if target.exists():done.append(str(target));continue
+        with Image.open(source) as opened:
+            icc=opened.info.get('icc_profile');im=opened.convert('RGB') if opened.mode not in ('RGB',) else opened.copy()
+        save_thumb(im,icc,target);done.append(str(target))
+    return done
 
 def preview(opened,edge):
     im=ImageOps.exif_transpose(opened)
@@ -21,6 +44,7 @@ def preview(opened,edge):
     return im,icc
 
 def prepare(p):
+    if 'thumbs' in p:return thumbs(p['thumbs'])
     target=Path(p['target']);target.mkdir(parents=True,exist_ok=True)
     final=bool(p.get('final'))
     files=[]
@@ -44,6 +68,7 @@ def prepare(p):
             options={'quality':FINAL_QUALITY if final else PROOF_QUALITY,'subsampling':0,'optimize':True}
             if icc:options['icc_profile']=icc
             im.save(target/(identifier+'.jpg'),'JPEG',**options)
+            save_thumb(im,icc,target/thumb_name(identifier+'.jpg'))
         files.append({'id':identifier,'name':source.name,'source':str(source),'asset':identifier+'.jpg'})
     if final:
         # Fichiers d'origine copiés tels quels, octet pour octet (aucune recompression).

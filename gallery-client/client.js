@@ -38,6 +38,10 @@ function renderSummary(){const q=quote(),pr=q.pr;
  $('q-extra-retouch').textContent=q.extraRetouch+' × '+money(pr.retouch);$('q-extra-retouch-total').textContent=money(q.extraRetouch*pr.retouch);
  $('q-extra-raw').textContent=q.extraRaw+' × '+money(pr.raw);$('q-extra-raw-total').textContent=money(q.extraRaw*pr.raw);
  $('q-total').textContent=money(q.amount);}
+// Une image par photo, réutilisée à chaque affichage : déplacée dans la nouvelle grille, elle n'est pas retéléchargée.
+const images=new Map();
+function gridImage(p){let img=images.get(p.id);if(!img){img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt=p.name;
+ img.onerror=()=>{if(!img.dataset.repli){img.dataset.repli='1';img.src=base+'/preview/'+p.id;}};img.src=base+'/thumb/'+p.id;images.set(p.id,img);}return img;}
 function render(){
  $('title').textContent=state.title;$('client').textContent=state.client;
  $('instructions').textContent=state.delivery?'Vos photos finales sont prêtes. Téléchargez-les à l’unité ou toutes ensemble.':state.locked?'Votre sélection est confirmée. Votre photographe peut commencer les retouches.':'Choisissez vos images favorites, puis confirmez votre sélection.';
@@ -46,7 +50,7 @@ function render(){
  $('cover-wrap').hidden=!state.photos.length;if(state.photos[0]){const url=base+'/preview/'+state.photos[0].id;if($('cover').getAttribute('src')!==url)$('cover').src=url;}
  $('grid').replaceChildren();for(const [index,p] of state.photos.entries()){if(onlySelected&&!state.selected.includes(p.id))continue;
  const chosen=state.selected.includes(p.id),raw=state.modes[p.id]==='raw',card=document.createElement('article');card.className='photo'+(chosen?' chosen'+(raw?' raw':''):'');
- const image=document.createElement('button');image.className='image';image.setAttribute('aria-label','Agrandir '+p.name);const img=document.createElement('img');img.src=base+'/preview/'+p.id;img.alt=p.name;img.loading='lazy';image.append(img);
+ const image=document.createElement('button');image.className='image';image.setAttribute('aria-label','Agrandir '+p.name);image.append(gridImage(p));
  if(chosen&&!state.delivery){const tag=document.createElement('span');tag.className='tag';tag.textContent=raw?'Brute':'Retouchée';image.append(tag);}
  image.onclick=()=>showZoom(index);card.append(image);
  const details=document.createElement('div');details.className='details';const label=document.createElement('span');label.textContent=p.name;details.append(label);
