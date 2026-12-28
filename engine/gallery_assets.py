@@ -43,8 +43,17 @@ def preview(opened,edge):
         im=im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))),lanczos)
     return im,icc
 
+def guest_zip(z):
+    # Zip d'un invité : ses photos finales seulement, copiées octet pour octet ; écrit à côté puis renommé.
+    target=Path(z['target']);target.parent.mkdir(parents=True,exist_ok=True)
+    temp=target.with_name(target.name+'.tmp')
+    with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_STORED) as archive:
+        for f in z['files']:archive.write(f['source'],f['name'])
+    temp.replace(target)
+    return str(target)
 def prepare(p):
     if 'thumbs' in p:return thumbs(p['thumbs'])
+    if 'zip' in p:return guest_zip(p['zip'])
     target=Path(p['target']);target.mkdir(parents=True,exist_ok=True)
     final=bool(p.get('final'))
     files=[]
