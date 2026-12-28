@@ -6,6 +6,11 @@ const FIXED_PORT=47810;
 const HOSTNAME_RE=/^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/;
 const DEFAULT_PRICING={extras:true,retouch:2000,raw:1000,currency:'F'};
 const price=v=>Math.max(0,Math.min(10000000,Math.round(Number(v)||0)));
+// Invités d'une livraison : un prénom tapé par l'invité, ses photos marquées, puis un zip de ces seules photos.
+const GUEST_ZIP_SLOTS=3,MAX_GUESTS=300;
+const guestName=v=>String(v||'').normalize('NFC').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+const guestKey=name=>name.toLocaleLowerCase('fr');
+const fileSafe=name=>name.normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'invite';
 function pricingOf(g){return g.pricing?{...DEFAULT_PRICING,...g.pricing}:{...DEFAULT_PRICING,extras:false};}
 function quote(g,selected=g.selected,modes=g.modes||{}){const pr=pricingOf(g),raw=selected.filter(id=>modes[id]==='raw').length,retouch=selected.length-raw,included=Math.min(g.limit,selected.length),extraRetouch=Math.max(0,retouch-g.limit),extraRaw=Math.max(0,raw-Math.max(0,g.limit-retouch));return {total:selected.length,retouch,raw,included,extraRetouch,extraRaw,amount:pr.extras?extraRetouch*pr.retouch+extraRaw*pr.raw:0,pricing:pr};}
 class Galleries{
@@ -110,18 +115,43 @@ class Galleries{
   if(action==='auth'&&q.method==='POST'){
    const key=hash(token+':'+q.socket.remoteAddress),entry=this.attempts.get(key)||{n:0,until:Date.now()+600000};if(entry.until<Date.now()){entry.n=0;entry.until=Date.now()+600000;}if(entry.n>=10)return this.json(r,429,{error:'Trop de tentatives. Réessayez dans dix minutes.'});
    const b=await this.body(q);entry.n++;this.attempts.set(key,entry);if(hash(String(b.code))!==g.codeHash)return this.json(r,403,{error:'Code incorrect.'});
-   entry.n=0;const session=crypto.randomBytes(32).toString('hex');this.sessions.set(session,{id:g.id,token,expires:Date.now()+43200000});
+   entry.n=0;const session=crypto.randomBytes(32).toString('hex');this.sessions.set(session,{id:g.id,token,expires:Date.now()+43200000,role:'client'});
    r.setHeader('Set-Cookie',`signe_${token.slice(0,8)}=${session}; HttpOnly; SameSite=Strict; Path=/${m[1]}/${token}; Max-Age=43200${this.publicUrl?'; Secure':''}`);return this.json(r,200,{ok:true});
   }
   const cookie=q.headers.cookie||'',sessionId=cookie.split(';').map(s=>s.trim()).find(s=>s.startsWith('signe_'+token.slice(0,8)+'='))?.split('=')[1],session=this.sessions.get(sessionId);
-  if(!session||session.id!==g.id||session.token!==token||session.expires<Date.now())return this.json(r,401,{error:'Saisissez votre code d’accès.'});
-  if(action==='state'&&q.method==='GET')return this.json(r,200,{title:g.title,client:g.client,limit:g.limit,selected:g.selected,modes:g.modes||{},pricing:pricingOf(g),quote:quote(g),locked:g.locked,delivery,photos:(delivery?g.finals:g.photos).map(f=>({id:f.id,name:f.name}))});
+  const signedIn=session&&session.id===g.id&&session.token===token&&session.expires>Date.now();
+  // Livraison ouverte par le client : le lien suffit, sans code ; seuls ceux entrés avec le code gardent la main sur ce réglage.
+  const owner=!!signedIn,open=delivery&&!!g.openDelivery;
+  if(!signedIn&&!open)return this.json(r,401,{error:'Saisissez votre code d’accès.'});
+  if(action==='protection'&&q.method==='POST'&&delivery){if(!owner)return this.json(r,403,{error:'Saisissez le code pour changer ce réglage.'});const b=await this.body(q);g.openDelivery=b.open===true;this.save();return this.json(r,200,{ok:true,open:g.openDelivery});}
+  if(action==='zip'&&!owner)return this.json(r,403,{error:'Le téléchargement complet est réservé au client.'});
+  if(action==='state'&&q.method==='GET')return this.json(r,200,{title:g.title,client:g.client,limit:g.limit,selected:g.selected,modes:g.modes||{},pricing:pricingOf(g),quote:quote(g),locked:g.locked,delivery,guests:delivery,open:delivery&&!!g.openDelivery,owner,photos:(delivery?g.finals:g.photos).map(f=>({id:f.id,name:f.name}))});
   if(action==='selection'&&q.method==='POST'&&!delivery){
    if(g.locked)return this.json(r,409,{error:'Votre sélection est déjà confirmée.'});const b=await this.body(q);if(g.locked)return this.json(r,409,{error:'Votre sélection est déjà confirmée.'});if(!Array.isArray(b.selected))return this.json(r,400,{error:'Sélection invalide.'});const selected=[...new Set(b.selected)];
    const modes={};if(b.modes&&typeof b.modes==='object')for(const id of selected)if(b.modes[id]==='raw')modes[id]='raw';
    if(selected.length>(pricingOf(g).extras?g.photos.length:g.limit)||selected.some(id=>!g.photos.some(f=>f.id===id)))return this.json(r,400,{error:'Sélection invalide ou quota dépassé.'});
    if(b.confirm&&!selected.length)return this.json(r,400,{error:'Sélectionnez au moins une photo.'});
    g.selected=selected;g.modes=modes;if(b.confirm){g.locked=true;g.confirmed=Date.now();g.confirmedQuote=quote(g);g.selectionRevision=(g.selectionRevision||0)+1;g.selectionCopyReady=false;}this.save();if(b.confirm){try{await this.materializeSelection(g);}catch{/* The confirmed choice remains saved; photographer can retry copying. */}}return this.json(r,200,{ok:true,quote:quote(g)});
+  }
+  if(delivery&&(action==='guest'||action==='guest-zip')){
+   const sent=q.method==='POST'?await this.body(q):null,name=guestName(sent?sent.name:u.searchParams.get('name'));
+   if(q.method==='POST'&&action!=='guest')return this.json(r,405,{error:'Méthode refusée'});
+   if(!name)return this.json(r,400,{error:'Indiquez votre prénom.'});
+   g.guests=g.guests||{};const key=guestKey(name),known=g.guests[key];
+   if(action==='guest'&&q.method==='GET')return this.json(r,200,{name:known?.name||name,picks:known?.picks||[]});
+   if(action==='guest'&&q.method==='POST'){
+    const picks=[...new Set(Array.isArray(sent?.picks)?sent.picks:[])];
+    if(picks.some(id=>!g.finals.some(f=>f.id===id)))return this.json(r,400,{error:'Photo inconnue.'});
+    if(!known&&Object.keys(g.guests).length>=MAX_GUESTS)return this.json(r,409,{error:'Trop d’invités sur cette galerie.'});
+    g.guests[key]={...known,name:known?.name||name,picks,updated:Date.now()};this.save();return this.json(r,200,{ok:true,count:picks.length});
+   }
+   if(action==='guest-zip'&&q.method==='GET'){
+    if(!known?.picks?.length)return this.json(r,404,{error:'Aucune photo choisie.'});
+    let zip;try{zip=await this.guestZip(g,known);}catch{return this.json(r,500,{error:'Le zip n’a pas pu être préparé. Réessayez.'});}
+    await this.zipSlot();let freed=false;const free=()=>{if(!freed){freed=true;this.zipRelease();}};r.on('close',free);r.on('finish',free);
+    return this.asset(r,zip,true);
+   }
+   return this.json(r,405,{error:'Méthode refusée'});
   }
   if(action==='zip'&&delivery&&q.method==='GET')return this.asset(r,path.join(g.finalDir,'livraison.zip'),true);
   const fmatch=action.match(/^(preview|thumb|download|full)\/([a-f0-9]{32})$/);if(fmatch&&q.method==='GET'){
@@ -137,6 +167,18 @@ class Galleries{
  }
  // Vignettes de la grille (≈ 60 Ko au lieu de ≈ 720 Ko pour l'aperçu). Les galeries créées avant les vignettes
  // les obtiennent à la première demande ; une seule fabrication à la fois par fichier.
+ // Zip d'un invité, refait seulement si ses choix ont changé ; un seul calcul pour des demandes simultanées.
+ async guestZip(g,guest){const picks=[...guest.picks].sort(),files=picks.map(id=>g.finals.find(f=>f.id===id)).filter(Boolean);if(!files.length)throw Error('vide');
+  const dir=path.join(g.finalDir,'invites',hash(guestKey(guest.name)+':'+picks.join(',')).slice(0,24)),target=path.join(dir,'Photos-'+fileSafe(guest.name)+'.zip');
+  if(fs.existsSync(target))return target;
+  const old=guest.zipDir;if(old&&old!==dir&&path.dirname(old)===path.join(g.finalDir,'invites'))fs.rmSync(old,{recursive:true,force:true});
+  const seen=new Map(),names=files.map(f=>{const n=path.basename(f.name),k=n.toLowerCase();seen.set(k,(seen.get(k)||0)+1);return seen.get(k)>1?f.id.slice(0,8)+'_'+n:n;});
+  this.zipJobs=this.zipJobs||new Map();let job=this.zipJobs.get(target);
+  if(!job){job=this.rpc('gallery_assets',{zip:{target,files:files.map((f,i)=>({source:f.source,name:names[i]}))}}).finally(()=>this.zipJobs.delete(target));this.zipJobs.set(target,job);}
+  await job;guest.zipDir=dir;this.save();return target;}
+ // Au plus GUEST_ZIP_SLOTS zips d'invités envoyés à la fois depuis le PC : les suivants attendent leur tour.
+ zipSlot(){this.zipActive=this.zipActive||0;this.zipQueue=this.zipQueue||[];if(this.zipActive<GUEST_ZIP_SLOTS){this.zipActive++;return Promise.resolve();}return new Promise(res=>this.zipQueue.push(res));}
+ zipRelease(){const next=this.zipQueue?.shift();if(next)next();else this.zipActive=Math.max(0,(this.zipActive||1)-1);}
  async thumbFor(preview){const thumb=preview.replace(/\.jpg$/i,'-vignette.jpg');if(thumb===preview)return preview;if(fs.existsSync(thumb))return thumb;
   this.thumbJobs=this.thumbJobs||new Map();let job=this.thumbJobs.get(thumb);
   if(!job){job=this.rpc('gallery_assets',{thumbs:[{source:preview,target:thumb}]}).then(()=>thumb,()=>preview).finally(()=>this.thumbJobs.delete(thumb));this.thumbJobs.set(thumb,job);}

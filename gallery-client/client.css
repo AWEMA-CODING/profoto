@@ -37,3 +37,19 @@
 @keyframes intro-flash{0%,53.3%{opacity:0}55.3%{opacity:1}69.3%,100%{opacity:0}}
 @keyframes intro-out{0%,80.7%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){#intro{display:none!important}}
+
+/* Livraison partagée : réglage du client et espace invité (prénom, photos gardées, zip personnel). */
+.share,.guest{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin:28px 0 0;padding:18px 22px;border:1px solid #3a3f47;border-radius:6px;background:#16191e}
+.share p,.guest label,#guest-hello{display:block;margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.guest form{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;width:100%}
+.share-actions,.guest-row{display:flex;flex-wrap:wrap;gap:10px}
+#guest-name{flex:0 1 220px;width:auto;font-size:15px;letter-spacing:0;padding:11px 14px;text-align:left}
+#share-open[aria-checked=true],#share-copy{background:transparent;color:#e0c29a;border-color:#aa8c63}
+#guest-who{color:#f3f1ec;font-weight:600}
+#guest-zip{border:1px solid #5f5445;background:var(--accent);color:#181716;border-radius:4px;padding:12px 20px;font-size:12px;text-decoration:none}
+.details button.keep[aria-pressed=true]{color:#181716;background:var(--accent);border-color:var(--accent)}
+.photo.kept{border-color:#ab8d65}
+@media (max-width:640px){.share,.guest{padding:16px}#guest-name{flex:1 1 100%}}
+:root[data-theme=clair] .share,:root[data-theme=clair] .guest{border-color:#D9D5CC;background:#FBFAF7}
+:root[data-theme=clair] #guest-who{color:#17181A}
+:root[data-theme=clair] #share-open[aria-checked=true],:root[data-theme=clair] #share-copy{color:#7A5A2E;border-color:#9A7B4F}
