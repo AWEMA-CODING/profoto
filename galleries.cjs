@@ -94,7 +94,7 @@ class Galleries{
  }
  json(r,status,data){if(r.headersSent)return;r.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});r.end(JSON.stringify(data));}
  async body(q){let body='';for await(const b of q){body+=b;if(body.length>100000)throw Error('Requête trop longue');}return JSON.parse(body||'{}');}
- asset(r,file,download){if(!fs.existsSync(file))return this.json(r,404,{error:'Fichier introuvable'});r.writeHead(200,{'Content-Type':download?'application/octet-stream':'image/jpeg','Content-Length':fs.statSync(file).size,...(download?{'Content-Disposition':"attachment; filename*=UTF-8''"+encodeURIComponent(path.basename(file))}:{} )});fs.createReadStream(file).pipe(r);}
+ asset(r,file,download){if(!fs.existsSync(file))return this.json(r,404,{error:'Fichier introuvable'});r.writeHead(200,{...(download?{}:{'Cache-Control':'private, max-age=604800, immutable'}),'Content-Type':download?'application/octet-stream':'image/jpeg','Content-Length':fs.statSync(file).size,...(download?{'Content-Disposition':"attachment; filename*=UTF-8''"+encodeURIComponent(path.basename(file))}:{} )});fs.createReadStream(file).pipe(r);}
  async handle(q,r){
   r.setHeader('Cache-Control','no-store');r.setHeader('X-Content-Type-Options','nosniff');r.setHeader('Referrer-Policy','no-referrer');r.setHeader('X-Frame-Options','DENY');r.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   const u=new URL(q.url,'http://local');
@@ -124,15 +124,23 @@ class Galleries{
    g.selected=selected;g.modes=modes;if(b.confirm){g.locked=true;g.confirmed=Date.now();g.confirmedQuote=quote(g);g.selectionRevision=(g.selectionRevision||0)+1;g.selectionCopyReady=false;}this.save();if(b.confirm){try{await this.materializeSelection(g);}catch{/* The confirmed choice remains saved; photographer can retry copying. */}}return this.json(r,200,{ok:true,quote:quote(g)});
   }
   if(action==='zip'&&delivery&&q.method==='GET')return this.asset(r,path.join(g.finalDir,'livraison.zip'),true);
-  const fmatch=action.match(/^(preview|download|full)\/([a-f0-9]{32})$/);if(fmatch&&q.method==='GET'){
+  const fmatch=action.match(/^(preview|thumb|download|full)\/([a-f0-9]{32})$/);if(fmatch&&q.method==='GET'){
    // Vue agrandie d'une livraison : le fichier d'origine, octet pour octet, affiché dans la page (pas d'aperçu recompressé).
    if(fmatch[1]==='full'){const file=delivery&&g.finals.find(f=>f.id===fmatch[2]);if(!file)return this.json(r,404,{error:'Photo introuvable'});const type={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'}[path.extname(file.source).toLowerCase()];if(!type||!fs.existsSync(file.source))return this.json(r,404,{error:'Fichier introuvable'});r.writeHead(200,{'Content-Type':type,'Content-Length':fs.statSync(file.source).size});return fs.createReadStream(file.source).pipe(r);}
    const file=(delivery?g.finals:g.photos).find(f=>f.id===fmatch[2]);if(!file)return this.json(r,404,{error:'Photo introuvable'});
    if(fmatch[1]==='download'){if(!delivery)return this.json(r,403,{error:'Téléchargement indisponible pendant la sélection.'});return this.asset(r,file.source,true);}
-   return this.asset(r,path.join(delivery?g.finalDir:path.join(this.root,g.id,'previews'),file.asset));
+   const preview=path.join(delivery?g.finalDir:path.join(this.root,g.id,'previews'),file.asset);
+   if(fmatch[1]==='thumb'&&fs.existsSync(preview))return this.asset(r,await this.thumbFor(preview));
+   return this.asset(r,preview);
   }
   return this.json(r,404,{error:'Ressource introuvable'});
  }
+ // Vignettes de la grille (≈ 60 Ko au lieu de ≈ 720 Ko pour l'aperçu). Les galeries créées avant les vignettes
+ // les obtiennent à la première demande ; une seule fabrication à la fois par fichier.
+ async thumbFor(preview){const thumb=preview.replace(/\.jpg$/i,'-vignette.jpg');if(thumb===preview)return preview;if(fs.existsSync(thumb))return thumb;
+  this.thumbJobs=this.thumbJobs||new Map();let job=this.thumbJobs.get(thumb);
+  if(!job){job=this.rpc('gallery_assets',{thumbs:[{source:preview,target:thumb}]}).then(()=>thumb,()=>preview).finally(()=>this.thumbJobs.delete(thumb));this.thumbJobs.set(thumb,job);}
+  const made=await job;return fs.existsSync(made)?made:preview;}
  close(){this.tunnel?.kill();this.server?.close();}
 }
 module.exports={Galleries,quote,pricingOf,DEFAULT_PRICING};
