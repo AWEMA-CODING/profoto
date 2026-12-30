@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {AlertCircle,Bookmark,Check,ClipboardPaste,Columns2,Copy,Crop,Download,Eye,FolderOpen,ImagePlus,Layers,Loader2,Lock,RotateCcw,ScanFace,SlidersHorizontal,Sparkles,Trash2,Wand2,X} from 'lucide-react';
+import {AlertCircle,Bookmark,Check,ClipboardPaste,Columns2,Copy,Crop,Download,Eye,FolderOpen,ImagePlus,Layers,Loader2,Lock,RotateCcw,ScanFace,SlidersHorizontal,Sparkles,SquareSplitHorizontal,Trash2,Wand2,X} from 'lucide-react';
 import {Navigation,Navigate} from './Navigation';
 import './retouch.css';
 
@@ -18,6 +18,7 @@ type Slider={key:keyof Recipe;label:string;min:number;max:number;step?:number;un
 
 const api=window.studio;
 const call=(method:string,params:object={})=>api.request('retouch_'+method,params);
+const CLE_COTE='profoto.retouche.cote';
 const SECTIONS:{group:Group;title:string;sliders:Slider[]}[]=[
  {group:'light',title:'Lumière',sliders:[{key:'exposure',label:'Exposition',min:-3,max:3,step:.05,unit:' IL'},{key:'contrast',label:'Contraste',min:-100,max:100},{key:'highlights',label:'Hautes lumières',min:-100,max:100},{key:'shadows',label:'Ombres',min:-100,max:100},{key:'whites',label:'Blancs',min:-100,max:100},{key:'blacks',label:'Noirs',min:-100,max:100},{key:'curveShadows',label:'Courbe — ombres',min:-100,max:100},{key:'curveMidtones',label:'Courbe — tons moyens',min:-100,max:100},{key:'curveHighlights',label:'Courbe — hautes lumières',min:-100,max:100}]},
  {group:'color',title:'Couleur',sliders:[{key:'temperature',label:'Température',min:-100,max:100},{key:'tint',label:'Teinte',min:-100,max:100},{key:'vibrance',label:'Vibrance',min:-100,max:100},{key:'saturation',label:'Saturation',min:-100,max:100}]},
@@ -188,6 +189,10 @@ function Editor({photo,disabled,zonesAvailable,pro,onSaved,onError}:{photo:Photo
  useEffect(()=>()=>{if(amountTimer.current)clearTimeout(amountTimer.current);},[]);
  useEffect(()=>{if(amountTimer.current||saving.current)return;setAmount(photo.autoIntensity??100);applied.current=photo.autoIntensity??100;},[photo.version]);
  const [zone,setZone]=useState<ZoneName>('face'),[showZone,setShowZone]=useState(false);const showRef=useRef<ZoneName|null>(null);
+ // Côte à côte : à gauche l'original, au même cadrage que la retouche (recette neutre, cadrage gardé). Le choix est retenu d'une photo à l'autre.
+ const [cote,setCote]=useState(()=>localStorage.getItem(CLE_COTE)==='1'),[avant,setAvant]=useState<{src:string;w:number;h:number}|null>(null);const cadre=JSON.stringify([draft.angle,draft.crop,draft.ratio]);
+ useEffect(()=>{if(!cote||cropMode)return;let actif=true;const t=setTimeout(()=>call('preview',{id:photo.id,recipe:{angle:draft.angle,crop:draft.crop,ratio:draft.ratio}}).then(r=>{if(actif)setAvant({src:r.src,w:r.width,h:r.height});}).catch(e=>{if(actif)onError(clean(e));}),avant?150:0);return()=>{actif=false;clearTimeout(t);};},[cote,cropMode,cadre]);
+ const basculerCote=()=>{localStorage.setItem(CLE_COTE,cote?'0':'1');setShowBefore(false);setCote(!cote);};
  const inflight=useRef(false),queued=useRef<{recipe:Recipe;live:boolean}|null>(null),latest=useRef(draft),sent=useRef(canon(normal(photo.recipe))),saving=useRef(0),mounted=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),area=useRef<HTMLDivElement>(null),drag=useRef<{mode:'move'|'size';x:number;y:number;crop:Crop}|null>(null);
  // Une recette changée ailleurs (auto, lot, préréglage) remplace le brouillon ; l'écho de nos propres enregistrements est ignoré.
  useEffect(()=>{const incoming=canon(normal(photo.recipe));if(mounted.current&&incoming===sent.current)return;mounted.current=true;if(timer.current){clearTimeout(timer.current);timer.current=null;}sent.current=incoming;setDraft(normal(photo.recipe));latest.current=normal(photo.recipe);request(normal(photo.recipe),false);},[photo.version]);
@@ -212,7 +217,7 @@ function Editor({photo,disabled,zonesAvailable,pro,onSaved,onError}:{photo:Photo
  const toggleShow=(on:boolean,name:ZoneName=zone)=>{setShowZone(on);showRef.current=on?name:null;request(latest.current,false);};
  const pickZone=(name:ZoneName)=>{setZone(name);if(showRef.current){showRef.current=name;request(latest.current,false);}};
  const zoneEdited=(name:ZoneName)=>!!cleanZones({[name]:draft.zones?.[name]})?.[name];
- useEffect(()=>{const k=(e:KeyboardEvent)=>{if(e.key==='\\'&&!(e.target as HTMLElement)?.closest('input[type=text]')){e.preventDefault();setShowBefore(b=>!b);}};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);},[]);
+ useEffect(()=>{const k=(e:KeyboardEvent)=>{if(e.key==='\\'&&!cote&&!(e.target as HTMLElement)?.closest('input[type=text]')){e.preventDefault();setShowBefore(b=>!b);}};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);},[cote]);
 
  // Cadrage : on montre la photo redressée entière et un cadre que l'on déplace ou agrandit.
  const openCrop=async()=>{setCropMode(true);try{const r=await call('preview',{id:photo.id,recipe:{...latest.current,crop:null},live:false});setFrame({src:r.src,w:r.width,h:r.height});}catch(e){onError(clean(e));setCropMode(false);}};
@@ -225,14 +230,16 @@ function Editor({photo,disabled,zonesAvailable,pro,onSaved,onError}:{photo:Photo
   const next={...latest.current,crop:c,ratio:draft.ratio==='original'?'free':draft.ratio};latest.current=next;setDraft(next);};
  const closeCrop=(apply:boolean)=>{setCropMode(false);setFrame(null);if(apply)save();else{latest.current=normal(photo.recipe);setDraft(normal(photo.recipe));request(normal(photo.recipe),false);}};
 
- const shown=showBefore&&before?before:src;
+ const shown=showBefore&&before?before:src,ratio=avant?avant.w/avant.h:photo.width/photo.height;
  return <section className="rt-editor" aria-label={'Retouche de '+photo.name}>
   <div className="rt-stage">
    <div className="rt-stage-head"><strong title={photo.path}>{photo.name}</strong><span>{photo.width} × {photo.height}</span>{loading&&<Loader2 className="spin" size={14}/>}
-    <button className={'quiet'+(showBefore?' on':'')} aria-pressed={showBefore} title="Avant / après (touche \)" onPointerDown={()=>setShowBefore(true)} onPointerUp={()=>setShowBefore(false)} onPointerLeave={()=>setShowBefore(false)}><Columns2 size={15}/>Avant</button></div>
-   <div className="rt-canvas">{cropMode?(frame?<div className="rt-crop-area" ref={area} style={{aspectRatio:`${frame.w} / ${frame.h}`,width:`min(100%, calc((100vh - 340px) * ${(frame.w/frame.h).toFixed(4)}))`}} onPointerMove={onPointer} onPointerUp={()=>{drag.current=null;}}><img src={frame.src} alt=""/><div className="rt-crop-frame" style={{left:crop.x*100+'%',top:crop.y*100+'%',width:crop.w*100+'%',height:crop.h*100+'%'}} onPointerDown={e=>{(e.target as HTMLElement).setPointerCapture?.(e.pointerId);drag.current={mode:'move',x:e.clientX,y:e.clientY,crop};}}><span className="rt-crop-handle" onPointerDown={e=>{e.stopPropagation();(e.target as HTMLElement).setPointerCapture?.(e.pointerId);drag.current={mode:'size',x:e.clientX,y:e.clientY,crop};}}/></div></div>:<Loader2 className="spin" size={28}/>)
+    <button className={'quiet'+(cote?' on':'')} aria-pressed={cote} disabled={cropMode} title={cote?'Revenir à la photo seule':'Voir l’original et la retouche côte à côte'} onClick={basculerCote}><SquareSplitHorizontal size={15}/>Côte à côte</button>
+     <button className={'quiet'+(showBefore?' on':'')} aria-pressed={showBefore} disabled={cote} title="Avant / après (touche \)" onPointerDown={()=>setShowBefore(true)} onPointerUp={()=>setShowBefore(false)} onPointerLeave={()=>setShowBefore(false)}><Columns2 size={15}/>Avant</button></div>
+   <div className={'rt-canvas'+(cote&&!cropMode?' cote':'')}>{cropMode?(frame?<div className="rt-crop-area" ref={area} style={{aspectRatio:`${frame.w} / ${frame.h}`,width:`min(100%, calc((100vh - 340px) * ${(frame.w/frame.h).toFixed(4)}))`}} onPointerMove={onPointer} onPointerUp={()=>{drag.current=null;}}><img src={frame.src} alt=""/><div className="rt-crop-frame" style={{left:crop.x*100+'%',top:crop.y*100+'%',width:crop.w*100+'%',height:crop.h*100+'%'}} onPointerDown={e=>{(e.target as HTMLElement).setPointerCapture?.(e.pointerId);drag.current={mode:'move',x:e.clientX,y:e.clientY,crop};}}><span className="rt-crop-handle" onPointerDown={e=>{e.stopPropagation();(e.target as HTMLElement).setPointerCapture?.(e.pointerId);drag.current={mode:'size',x:e.clientX,y:e.clientY,crop};}}/></div></div>:<Loader2 className="spin" size={28}/>)
+    :cote?<div className={'rt-compare'+(ratio>1?' large':'')} role="group" aria-label="Comparaison avant et après" style={{'--ratio':ratio.toFixed(4)} as React.CSSProperties}><figure>{avant?<img src={avant.src} alt="Original"/>:<Loader2 className="spin" size={28}/>}<figcaption className="rt-badge">Avant</figcaption></figure><figure>{src?<img src={src} alt="Aperçu retouché"/>:<Loader2 className="spin" size={28}/>}<figcaption className="rt-badge">Après</figcaption></figure></div>
     :shown?<img src={shown} alt={showBefore?'Original':'Aperçu retouché'}/>:<Loader2 className="spin" size={28}/>}
-    {showBefore&&!cropMode&&<span className="rt-badge">Original</span>}</div>
+    {showBefore&&!cropMode&&!cote&&<span className="rt-badge">Original</span>}</div>
   </div>
   <aside className="rt-panel" aria-label="Réglages">
    <div className="rt-panel-scroll">

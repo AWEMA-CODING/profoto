@@ -28,6 +28,27 @@ const checks=[];const ok=l=>{checks.push(l);console.log('✓',l);};
   for(let i=0;i<40;i++){if((await state()).photos.find(p=>p.id===id).recipe.exposure===.3)break;await page.waitForTimeout(150);}
   assert.equal((await state()).photos.find(p=>p.id===id).recipe.exposure,.3);ok('Curseurs libres : exposition réglée et enregistrée');
   await page.screenshot({path:path.join(proof,'version-gratuite.png')});
+  // Comparaison côte à côte : l'original et la retouche en même temps, à la même taille ; le choix suit d'une photo à l'autre.
+  const cote=page.getByRole('button',{name:'Côte à côte',exact:true}),avant=page.getByRole('button',{name:'Avant',exact:true}),vues=page.locator('.rt-compare figure'),images=page.locator('.rt-compare figure img');
+  const chargees=()=>page.waitForFunction(()=>{const i=[...document.querySelectorAll('.rt-compare figure img')];return i.length===2&&i.every(x=>x.complete&&x.naturalWidth);},null,{timeout:60000});
+  const boites=async()=>[await vues.nth(0).boundingBox(),await vues.nth(1).boundingBox()],memeTaille=([g,d])=>Math.abs(g.width-d.width)<=1&&Math.abs(g.height-d.height)<=1;
+  // Clarté moyenne d'une image, de 0 à 255 : la retouche éclaircit l'image de droite, pas celle de gauche.
+  const clarte=n=>images.nth(n).evaluate(i=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(i,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let s=0;for(let k=0;k<d.length;k+=4)s+=d[k]+d[k+1]+d[k+2];return s/(d.length/4*3);});
+  assert.equal(await cote.getAttribute('aria-pressed'),'false');assert.equal(await vues.count(),0,'Photo seule par défaut.');
+  await cote.click();assert.equal(await cote.getAttribute('aria-pressed'),'true');await chargees();
+  assert.deepEqual(await page.locator('.rt-compare figcaption').allInnerTexts(),['Avant','Après']);assert.ok(await avant.isDisabled(),'En côte à côte, le bouton Avant n’a plus d’objet.');await page.keyboard.press('\\');assert.equal(await avant.getAttribute('aria-pressed'),'false','En côte à côte, la touche \\ ne fait rien.');
+  let b=await boites();assert.ok(memeTaille(b),'Les deux images doivent avoir la même taille : '+JSON.stringify(b));assert.ok(b[0].x+b[0].width<=b[1].x,'Avant à gauche, Après à droite.');
+  const gauche=await images.nth(0).getAttribute('src'),droite=await images.nth(1).getAttribute('src');
+  await exposure.focus();for(let i=0;i<10;i++)await exposure.press('ArrowRight');
+  await page.waitForFunction(s=>{const i=document.querySelectorAll('.rt-compare figure img')[1];return i&&i.src!==s&&i.complete&&i.naturalWidth;},droite);await page.waitForTimeout(700);
+  assert.equal(await images.nth(0).getAttribute('src'),gauche,'Bouger un curseur ne doit changer que l’image de droite.');
+  const [cg,cd]=[await clarte(0),await clarte(1)];assert.ok(cd>cg+8,'L’image de gauche doit rester l’original, sans retouche : '+cg.toFixed(1)+' / '+cd.toFixed(1));
+  ok('Côte à côte : original à gauche, retouche à droite, même taille, seule la droite suit le curseur');
+  await page.getByRole('button',{name:'Ouvrir landscape.jpg'}).click();await chargees();assert.equal(await cote.getAttribute('aria-pressed'),'true','Le choix doit rester actif d’une photo à l’autre.');
+  b=await boites();assert.ok(memeTaille(b),'Même taille aussi pour une photo en largeur : '+JSON.stringify(b));assert.ok(b[0].y+b[0].height<=b[1].y,'Photo en largeur dans une zone étroite : Avant au-dessus, Après en dessous.');
+  await page.screenshot({path:path.join(proof,'cote-a-cote.png')});
+  await cote.click();assert.equal(await vues.count(),0);await page.locator('.rt-canvas>img').waitFor();assert.ok(await avant.isEnabled(),'En photo seule, le bouton Avant revient.');
+  ok('Côte à côte : choix gardé d’une photo à l’autre, photo en largeur empilée, retour à la photo seule');
   console.log(JSON.stringify({passed:true,checks},null,1));
  }finally{await app.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

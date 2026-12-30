@@ -28,6 +28,12 @@
 .rt-canvas{flex:1;min-height:0;display:grid;place-items:center;padding:18px;position:relative}
 .rt-canvas>img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px #0008}
 .rt-badge{position:absolute;top:26px;left:26px;background:#000c;color:var(--yellow);font-size:10px;letter-spacing:.12em;padding:5px 9px;border-radius:4px}
+/* Côte à côte : deux vues de même taille, calculée sur la place libre. Une photo en largeur dans une zone étroite passe l'une au-dessus de l'autre. */
+.rt-stage-head .quiet+.quiet{margin-left:0}.rt-stage-head .quiet:disabled{opacity:.4;cursor:default}
+.rt-canvas.cote{container-type:size}.rt-compare{display:flex;gap:12px}
+.rt-compare figure{position:relative;margin:0;display:grid;place-items:center;aspect-ratio:var(--ratio);width:min(50cqw - 6px,100cqh*var(--ratio));box-shadow:0 10px 40px #0008}
+.rt-compare img{display:block;width:100%;height:100%;object-fit:contain}.rt-compare .rt-badge{top:8px;left:8px}
+@container (max-width:720px){.rt-compare.large{flex-direction:column}.rt-compare.large figure{width:min(100cqw,(50cqh - 6px)*var(--ratio))}}
 .rt-crop-area{position:relative;height:auto;touch-action:none;user-select:none}
 .rt-crop-area img{width:100%;height:100%;display:block;object-fit:fill;opacity:.55}
 .rt-crop-frame{position:absolute;border:2px solid var(--yellow);box-shadow:0 0 0 9999px #0009;cursor:move;background:linear-gradient(#fff3,#fff3) 33.33% 0/1px 100% no-repeat,linear-gradient(#fff3,#fff3) 66.66% 0/1px 100% no-repeat,linear-gradient(#fff3,#fff3) 0 33.33%/100% 1px no-repeat,linear-gradient(#fff3,#fff3) 0 66.66%/100% 1px no-repeat}
